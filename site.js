@@ -49,7 +49,7 @@ const T={
  foot:["学员作品版权归作者所有，经授权展示。","Student films belong to their makers and are shown with permission."],
  same:["同题作品","Other takes on this brief"],none:["这个组合下还没有作品。","No films here yet. Try another filter."],
  close:["关闭","Close"],prev:["上一支","Previous"],next:["下一支","Next"],pprev:["上一张","Previous"],pnext:["下一张","Next"],
- more:[n=>`查看全部 ${n} 支作品`,n=>`View all ${n} films`],less:["收起","Show less"],
+ morePh:[n=>`查看全部 ${n} 张现场照片`,n=>`View all ${n} photos`],more:[n=>`查看全部 ${n} 支作品`,n=>`View all ${n} films`],less:["收起","Show less"],
  count:[n=>`${n} 支作品`,n=>n===1?"1 film":`${n} films`],title:["Seedance Ads Academy · AI 视频广告课程","Seedance Ads Academy"]};
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
 let L=q.get("lang")==="zh"?0:1,type="all",group="all",cur=null,sel=1,pi=-1;
@@ -98,14 +98,22 @@ function program(){
   const l=el("div");l.append(el("h3","",x.t[L]),el("p","bm",x.m[L]));const m=el("div");m.append(el("p","bs",x.s[L]),u);b.append(l,m);return b}))}
 
 /* ---------- in the room ---------- */
+let roomOpen=false;
 function gallery(){
  $("#rstat").textContent=T.rstat[L](STAT);
+ if(!roomOpen){ // compact by default: one row of 4, leading photo of each session first
+  const ks=Object.keys(SESSIONS),lead=ks.map(k=>PHOTOS.find(p=>p.session===k)),pick=[...lead,...PHOTOS.filter(p=>!lead.includes(p))].slice(0,4);
+  const g=el("div","grid pgrid");g.append(...pick.map(p=>{const s=SESSIONS[p.session],b=el("button","pt");b.type="button";
+   const i=el("img");i.src=`photos/${p.file}_s.jpg`;i.alt=p.alt[L];i.loading="lazy";b.append(i,el("span","",`${s.t[L].split(" · ")[0]} · ${s.date}`));b.title=s.t[L];b.onclick=()=>openPhoto(PHOTOS.indexOf(p));return b}));
+  const m=el("button","btn ghost more",T.morePh[L](PHOTOS.length));m.type="button";m.onclick=()=>{roomOpen=true;gallery()};
+  $("#sessions").replaceChildren(g,m);return}
  $("#sessions").replaceChildren(...Object.keys(SESSIONS).map(k=>{const s=SESSIONS[k],ps=PHOTOS.filter(p=>p.session===k);
   const sec=el("div","sess"),h=el("h3");h.append(el("span","",s.t[L]),el("span","meta",`${s.date} · ${T.people[L](s.n)}`));
   const row=el("div","row");row.style.setProperty("--h",250);
   row.append(...ps.map(p=>{const b=el("button","shot");b.type="button";b.style.setProperty("--r",p.ratio);
    const i=el("img");i.src=`photos/${p.file}_s.jpg`;i.alt=p.alt[L];i.loading="lazy";b.append(i);b.onclick=()=>openPhoto(PHOTOS.indexOf(p));return b}));
-  sec.append(h,row);return sec}))}
+  sec.append(h,row);return sec}));
+ const m=el("button","btn ghost more",T.less[L]);m.type="button";m.onclick=()=>{roomOpen=false;gallery();$("#room").scrollIntoView()};$("#sessions").append(m)}
 const P=$("#photo");
 function openPhoto(i){pi=(i+PHOTOS.length)%PHOTOS.length;const p=PHOTOS[pi],s=SESSIONS[p.session];
  const im=P.querySelector("img");im.src=`photos/${p.file}.jpg`;im.alt=p.alt[L];
