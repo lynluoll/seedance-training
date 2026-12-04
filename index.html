@@ -1,15 +1,38 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>学员作品 · Seedance 广告培训</title>
+<meta name="robots" content="noindex"><title>Seedance 广告培训</title>
 <link rel="icon" href="data:,"><link rel="stylesheet" href="site.css"></head><body>
 <header class="bar"><a class="brand" href="./"><img src="byteplus-logo.svg" alt="BytePlus"><span data-t="site"></span></a>
 <nav id="nav"></nav><button id="lang" type="button"></button></header>
-<main><div class="head"><h1 data-t="h1"></h1><p data-t="lede"></p></div>
-<div class="tools"><div id="filters" role="group"></div><p id="count" aria-live="polite"></p></div>
-<div id="wall"></div></main>
+<main>
+<div class="hero"><h1 data-t="site"></h1><p data-t="hero"></p></div>
+
+<section id="gallery" class="block">
+ <div class="head"><h2 data-t="gTitle"></h2><div><p data-t="gLede"></p><p class="stat" id="stat"></p></div></div>
+ <div id="sessions"></div>
+</section>
+
+<section id="program" class="block">
+ <div class="head"><h2 data-t="pTitle"></h2><p data-t="pLede"></p></div>
+ <div id="map"></div>
+ <div id="detail" aria-live="polite"></div>
+ <div id="bands"></div>
+</section>
+
+<section id="works" class="block">
+ <div class="head"><h2 data-t="h1"></h2><p data-t="lede"></p></div>
+ <div class="tools"><div id="filters" role="group"></div><p id="count" aria-live="polite"></p></div>
+ <div id="wall"></div>
+</section>
+</main>
 <footer><span data-t="foot"></span></footer>
+
 <dialog id="player" autofocus><div class="stage"><video controls playsinline></video></div>
-<aside tabindex="-1"><button class="x" type="button"></button><p class="kind"></p><h2></h2><p class="by"></p><p class="note"></p>
+<aside tabindex="-1"><button class="x" type="button"></button><p class="kind"></p><h2 class="ttl"></h2><p class="by"></p><p class="note"></p>
 <div class="same"><h3 data-t="same"></h3><div class="rel"></div></div>
 <div class="step"><button type="button" data-d="-1"></button><button type="button" data-d="1"></button></div></aside></dialog>
-<script src="data.js"></script><script src="site.js"></script></body></html>
+
+<dialog id="photo" autofocus><figure><img alt=""><figcaption></figcaption></figure>
+<div class="pbar"><button type="button" data-p="-1"></button><button class="px" type="button"></button><button type="button" data-p="1"></button></div></dialog>
+
+<script src="data.js"></script><script src="photos.js"></script><script src="program.js"></script><script src="site.js"></script></body></html>
