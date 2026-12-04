@@ -1,31 +1,69 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Seedance 广告培训</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="site.css"></head><body>
-<header class="bar"><a class="brand" href="./"><img src="byteplus-logo.svg" alt="BytePlus"><span data-t="site"></span></a>
-<nav id="nav"></nav><button id="lang" type="button"></button></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Seedance Ads Academy</title>
+<meta name="description" content="Live, hands-on AI video-ad training for agency teams, built around Seedance.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css"></head><body>
+<header class="bar"><div class="wrap bar-in">
+ <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span><b>Seedance</b> Ads Academy</span></a>
+ <nav id="nav"></nav>
+ <button id="lang" type="button"></button>
+ <a class="btn lime sm" id="cta-top" href="#contact" data-t="ctaShort"></a>
+</div></header>
 <main>
-<div class="hero"><h1 data-t="site"></h1><p data-t="hero"></p></div>
-
-<section id="gallery" class="block">
- <div class="head"><h2 data-t="gTitle"></h2><div><p data-t="gLede"></p><p class="stat" id="stat"></p></div></div>
- <div id="sessions"></div>
+<section class="hero"><div class="wrap">
+ <p class="eyebrow" data-t="eyebrow"></p>
+ <h1><span data-t="h1a"></span><em data-t="h1b"></em></h1>
+ <p class="sub" data-t="sub"></p>
+ <div class="ctas"><a class="btn lime" href="#curriculum" data-t="cta1"></a><a class="btn ghost" href="#contact" data-t="cta2"></a></div>
+ <dl class="kpis" id="kpis"></dl>
+</div>
+<div class="reel" id="reel" aria-label="Student films"></div>
 </section>
 
-<section id="program" class="block">
- <div class="head"><h2 data-t="pTitle"></h2><p data-t="pLede"></p></div>
+<section class="logos"><div class="wrap"><p data-t="logosLede"></p><ul id="logos"></ul></div></section>
+
+<section id="outcomes" class="sec"><div class="wrap">
+ <div class="sh"><p class="kicker" data-t="oKick"></p><h2 data-t="oTitle"></h2></div>
+ <ol class="outs" id="outs"></ol>
+</div></section>
+
+<section id="curriculum" class="sec tint"><div class="wrap">
+ <div class="sh row2"><div><p class="kicker" data-t="cKick"></p><h2 data-t="cTitle"></h2></div><p class="lede" data-t="cLede"></p></div>
  <div id="map"></div>
  <div id="detail" aria-live="polite"></div>
  <div id="bands"></div>
-</section>
+</div></section>
 
-<section id="works" class="block">
- <div class="head"><h2 data-t="h1"></h2><p data-t="lede"></p></div>
+<section id="certificates" class="sec"><div class="wrap">
+ <div class="sh row2"><div><p class="kicker" data-t="zKick"></p><h2 data-t="zTitle"></h2></div><p class="lede" data-t="zLede"></p></div>
+ <div class="certs" id="certs"></div>
+</div></section>
+
+<section id="works" class="sec dark"><div class="wrap">
+ <div class="sh row2"><div><p class="kicker" data-t="wKick"></p><h2 data-t="wTitle"></h2></div><p class="lede" data-t="wLede"></p></div>
  <div class="tools"><div id="filters" role="group"></div><p id="count" aria-live="polite"></p></div>
  <div id="wall"></div>
-</section>
+</div></section>
+
+<section id="room" class="sec"><div class="wrap">
+ <div class="sh row2"><div><p class="kicker" data-t="rKick"></p><h2 data-t="rTitle"></h2></div><p class="lede" id="rstat"></p></div>
+ <div id="sessions"></div>
+</div></section>
+
+<section id="faq" class="sec tint"><div class="wrap faqw">
+ <div class="sh"><p class="kicker">FAQ</p><h2 data-t="fTitle"></h2></div>
+ <div id="faqs"></div>
+</div></section>
+
+<section id="contact" class="cta"><div class="wrap">
+ <h2 data-t="ctaTitle"></h2><p data-t="ctaSub"></p>
+ <a class="btn lime" href="https://www.byteplus.com/en/contact-us" target="_blank" rel="noopener" data-t="ctaBtn"></a>
+</div></section>
 </main>
-<footer><span data-t="foot"></span></footer>
+<footer><div class="wrap foot"><span><b>Seedance</b> Ads Academy · <span data-t="by"></span></span><span data-t="foot"></span></div></footer>
 
 <dialog id="player" autofocus><div class="stage"><video controls playsinline></video></div>
 <aside tabindex="-1"><button class="x" type="button"></button><p class="kind"></p><h2 class="ttl"></h2><p class="by"></p><p class="note"></p>

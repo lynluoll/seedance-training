@@ -1,39 +1,106 @@
-const NAV=[{href:"#gallery",t:["Gallery","Gallery"]},{href:"#program",t:["Program 介绍","Program"]},{href:"#works",t:["作品展示","Showcase"]}];
+/* Seedance Ads Academy. Text is [zh, en]; English is the default (?lang=zh for Chinese). */
+const NAV=[{href:"#curriculum",t:["课程","Curriculum"]},{href:"#certificates",t:["证书","Certificates"]},{href:"#works",t:["学员作品","Student work"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
 const SESSIONS={ // Workshop Plan table (Base QikvbagbeazcdesCDqcmr2iKy7c / tblq76op00tQRc2J), Actual Attendees
  "wpp-london":{t:["WPP · 伦敦线下培训","WPP · London, in person"],date:"2026.11.25",n:90},
  "hakuhodo":{t:["Hakuhodo · 东京决策层学习会","Hakuhodo · Tokyo leadership session"],date:"2026.10.29",n:20},
  "dentsu":{t:["Dentsu · 产品培训","Dentsu · product training"],date:"2026.11.12",n:13}};
-const STAT={sessions:8,people:357,asof:"2026-12-04"};
+const STAT={sessions:8,people:357,asof:"2026-12-04"}; // update by hand after each session
+const LOGOS=["WPP","Havas","Dentsu","Hakuhodo","Sino"];
 const COHORTS={"meetsocial-1119":["Sino · 2026 年 11 月 19 日培训","Sino · trained 19 Nov 2026"],"havas-1113":["Havas · 2026 年 11 月 One Take 创作大赛","Havas · One Take contest, Nov 2026"]};
-const SHORT={all:["全部场次","All groups"],"meetsocial-1119":["Sino","Sino"],"havas-1113":["Havas","Havas"]};
+const SHORT={all:["全部","All"],"meetsocial-1119":["Sino","Sino"],"havas-1113":["Havas","Havas"]};
 const TYPES={all:["全部类型","All types"],product:["产品广告","Product ads"],game:["游戏广告","Game ads"],story:["概念与故事","Concept & story"]};
-const T={site:["Seedance 广告培训","Seedance Ads Training"],
- hero:["BytePlus 为广告代理商开设的 AI 视频广告创作课程：从行业洞察、基础技巧到分行业进阶，学员在课上用 Seedance 直接做片。","BytePlus’s AI video-ad course for agencies: industry insight, core skills and industry deep-dives, with participants making films in Seedance as they learn."],
- gTitle:["Gallery","Gallery"],gLede:["各地培训现场。点开照片看大图。","Scenes from our sessions. Open a photo to see it full size."],
- stat:[s=>`已完成 ${s.sessions} 场培训，${s.people} 人次参加（截至 ${s.asof}）`,s=>`${s.sessions} sessions delivered, ${s.people} attendances (as of ${s.asof})`],
+const OUTS=[
+ {n:"2",t:["知道 Seedance 擅长什么、在哪会出错","Know what Seedance does well, and where it breaks"],d:["选对模型和流程，从草稿到成片少走弯路。","Pick the right model and workflow, and get from draft to final faster."]},
+ {n:"3",t:["用镜头语言写分镜式提示词","Write shot-by-shot prompts in real camera language"],d:["运镜、多镜头衔接、节奏和叙事，一条提示词写清楚。","Camera moves, multi-shot sequences, pacing and story in one prompt."]},
+ {n:"4",t:["让产品、人物和品牌风格前后一致","Keep product, character and brand consistent"],d:["参考图和参考视频各司其职，包装和人脸不再跑偏。","Use reference images and videos for what each does best, so packaging and faces hold."]},
+ {n:"5–6",t:["从 brief 做到成片，再批量出投放变体","Go from brief to finished film, then to variants"],d:["品牌片走分镜工作流；效果广告从洞察出发，用 Symphony 快速出变体。","Storyboard brand films; turn performance insight into hooks and quick Symphony variants."]}];
+const CERTS=[
+ {lv:["一级","Level 1"],t:["Seedance 通用证书","Seedance General Certificate"],how:["完成 Seedance 基础课程并通过考核","Complete the Seedance foundational course and assessment"]},
+ {lv:["二级","Level 2"],t:["Seedance Symphony 专项证书","Seedance Specialized Symphony Certificate"],how:["完成 Symphony 专项课程并交付实操任务","Complete the Symphony specialization and a hands-on task"]}];
+const FAQ=[
+ {q:["课程适合谁？","Who is the Academy for?"],a:["代理商的创意、制作、策略、项目经理和管理层。第 1 节适合所有人；第 2–6 节面向创意和制作；第 7–10 节按客户所在行业挑选。","Agency creatives, production, strategists, project managers and leadership. Session 1 is for everyone; sessions 2–6 are for creatives and production; sessions 7–10 are chosen by the industries your clients are in."]},
+ {q:["课程怎么上？","How is it delivered?"],a:["标准课程是 10 节直播课，每节 60 分钟。Master Class 和定制培训每场 60–90 分钟。","The standard course is 10 live sessions of 60 minutes each. Master Classes and customized training run 60–90 minutes per session."]},
+ {q:["课上用什么工具？","What tools will we use?"],a:["围绕 Seedance 视频生成模型，基础技巧课在 Symphony 上动手实操。","Everything is built around the Seedance video model, and the foundational sessions are hands-on in Symphony."]},
+ {q:["可以按我们团队的需求定制吗？","Can it be tailored to our team?"],a:["可以。定制培训基于你们客户的真实 brief：需求诊断、流程设计、现场排查和修正，可加半天动手实验室。","Yes. Customized training works on your client’s real brief: needs diagnosis, workflow design and on-site troubleshooting, with an optional half-day hands-on lab."]},
+ {q:["学员能拿到证书吗？","Do participants get a certificate?"],a:["证书分两级：完成基础课程并通过考核获得通用证书；完成 Symphony 专项和实操任务获得专项证书。","There are two levels: the General Certificate for the foundational course and assessment, and the Specialized Symphony Certificate for the Symphony specialization and a hands-on task."]}];
+const T={
+ eyebrow:["Seedance Ads Academy · 面向代理商的 AI 视频广告课程","Seedance Ads Academy · AI video-ad training for agencies"],
+ h1a:["用 AI 视频做广告。","Make ads with AI video."],h1b:["从 brief 到成片。","From brief to final cut."],
+ sub:["面向代理商团队的直播实操课：行业洞察、Seedance 核心技巧、分行业进阶。学员在课上直接做片。","Live, hands-on training for agency teams: industry insight, core Seedance skills and industry deep-dives. Participants make real films in class."],
+ cta1:["查看课程","Explore the curriculum"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
+ k1:["节直播课","live sessions"],k2:["分钟一节","minutes each"],k3:["人次已参加","attendances so far"],k4:["支学员作品","student films"],
+ logosLede:["已为这些团队开课","Delivered for teams at"],
+ oKick:["学完能做什么","Outcomes"],oTitle:["课程结束时，你的团队能够","By the end, your team will be able to"],
+ cKick:["课程地图","Curriculum"],cTitle:["一条路径：洞察、技巧、行业进阶","One path: insight, skills, industry craft"],
+ cLede:["10 节直播课，每节 60 分钟，外加 Master Class 和定制培训。点任意一节查看内容。","10 live sessions of 60 minutes, plus a Master Class and customized training. Select any session to see what it covers."],
+ sess:[n=>`第 ${n} 节`,n=>`Session ${n}`],mins:["60 分钟","60 mins"],aud:["适合","Who it’s for"],learn:["内容","What you’ll cover"],
+ zKick:["证书","Certificates"],zTitle:["两级证书，记录学到的能力","Two credentials that stack"],zLede:["证书随课程进度叠加：先拿通用证书，再拿 Symphony 专项证书。","Credentials build on each other: earn the General Certificate first, then the Specialized Symphony Certificate."],
+ wKick:["学员作品","Student work"],wTitle:["课上做出来的片子","Made in class"],
+ wLede:["学员在 Seedance 培训和创作大赛中完成的广告短片。鼠标划过画面快速翻看，点开看完整版。","Ads made by participants in Seedance trainings and contests. Move across a frame to skim it; open it to watch in full."],
+ rKick:["培训现场","In the room"],rTitle:["各地培训现场","Scenes from our sessions"],
+ rstat:[s=>`已完成 ${s.sessions} 场培训，${s.people} 人次参加。`,s=>`${s.sessions} sessions delivered, ${s.people} attendances so far.`],
  people:[n=>`${n} 人参加`,n=>`${n} attendees`],
- pTitle:["Program 介绍","Program"],pLede:["标准课程 10 节，每节 60 分钟，按顺序从洞察到实操再到行业进阶；另有 Master Class 和定制培训。点任意一节看详细内容。","The standard course is 10 live sessions of 60 minutes, from insight to hands-on skills to industry deep-dives, plus a Master Class and customized training. Select any session for details."],
- sess:[n=>`第 ${n} 节`,n=>`Session ${n}`],mins:["60 分钟","60 mins"],aud:["适合","For"],learn:["内容","What you’ll cover"],
- h1:["作品展示","Showcase"],
- lede:["学员在 Seedance 培训和创作大赛里做的短片。鼠标划过画面可以快速翻看，点开看完整版。","Films made by participants in Seedance trainings and contests. Move across a frame to skim it; open it to watch in full."],
- same:["同题作品","Other takes on this idea"],foot:["作品与照片仅用于介绍本培训。学员作品版权归作者所有，经作者授权展示。","Films and photos are shown to introduce this program. Films belong to their makers and are shown with permission."],
- none:["这个组合下还没有作品，换一个场次或类型看看。","No films here yet. Try another group or type."],
+ fTitle:["常见问题","Common questions"],
+ ctaTitle:["把 Seedance Ads Academy 带给你的团队","Bring Seedance Ads Academy to your team"],
+ ctaSub:["告诉我们你的团队和客户行业，我们帮你选课程组合，或基于真实 brief 定制。","Tell us about your team and your clients’ industries. We’ll help you pick sessions, or build training around a real brief."],
+ ctaBtn:["联系 BytePlus","Contact BytePlus"],
+ by:["由 BytePlus 出品","by BytePlus"],
+ foot:["学员作品版权归作者所有，经授权展示。","Student films belong to their makers and are shown with permission."],
+ same:["同题作品","Other takes on this brief"],none:["这个组合下还没有作品。","No films here yet. Try another filter."],
  close:["关闭","Close"],prev:["上一支","Previous"],next:["下一支","Next"],pprev:["上一张","Previous"],pnext:["下一张","Next"],
- count:[n=>`${n} 支作品`,n=>n===1?"1 film":`${n} films`],title:["Seedance 广告培训","Seedance Ads Training"]};
-if(matchMedia('(hover:none)').matches||innerWidth<=820)T.lede=["学员在 Seedance 培训和创作大赛里做的短片。点开看完整版。","Films made by participants in Seedance trainings and contests. Open one to watch in full."];
+ count:[n=>`${n} 支作品`,n=>n===1?"1 film":`${n} films`],title:["Seedance Ads Academy · AI 视频广告课程","Seedance Ads Academy"]};
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
-let L=q.get("lang")==="en"?1:0,type="all",group="all",cur=null,sel=1,pi=-1;
+let L=q.get("lang")==="zh"?0:1,type="all",group="all",cur=null,sel=1,pi=-1;
 const list=()=>WORKS.filter(w=>(type==="all"||w.type===type)&&(group==="all"||w.cohort===group));
 const tc=s=>"0:"+String(Math.floor(s)).padStart(2,"0");
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
-function url(){const p=new URLSearchParams();if(L)p.set("lang","en");if(cur)p.set("w",cur);history.replaceState(null,"",(p.size?"?"+p:location.pathname)+location.hash)}
+function url(){const p=new URLSearchParams();if(!L)p.set("lang","zh");if(cur)p.set("w",cur);history.replaceState(null,"",(p.size?"?"+p:location.pathname)+location.hash)}
 
-/* ---------- Gallery ---------- */
+/* ---------- hero ---------- */
+function hero(){
+ const k=[[10,T.k1],[60,T.k2],[STAT.people,T.k3],[WORKS.length,T.k4]];
+ $("#kpis").replaceChildren(...k.map(([n,t])=>{const d=el("div");d.append(el("dd","",n),el("dt","",t[L]));return d}));
+ if(!$("#reel").childElementCount){ // built once; two rows drifting in opposite directions
+  const ws=WORKS.slice(),half=Math.ceil(ws.length/2);
+  [ws.slice(0,half),ws.slice(half)].forEach((r,i)=>{const t=el("div","track"+(i?" rev":""));
+   [...r,...r].forEach((w,j)=>{const b=el("button","tile");b.type="button";b.style.setProperty("--r",w.ratio);b.tabIndex=j<r.length?0:-1;if(j>=r.length)b.setAttribute("aria-hidden","true");
+    const im=el("img");im.src=`media/${w.id}.jpg`;im.alt=j<r.length?w.title[1]:"";b.append(im);b.onclick=()=>open(w.id);t.append(b)});
+   $("#reel").append(t)})}
+ $("#logos").replaceChildren(...LOGOS.map(n=>el("li","",n)))}
+
+/* ---------- outcomes / certificates / faq ---------- */
+function outcomes(){$("#outs").replaceChildren(...OUTS.map(o=>{const li=el("li");li.append(el("span","on",T.sess[L](o.n)),el("h3","",o.t[L]),el("p","",o.d[L]));return li}))}
+function certs(){$("#certs").replaceChildren(...CERTS.map((c,i)=>{const d=el("div","cert"+(i?" l2":"")),b=el("div","seal");
+ b.append(el("span","",i+1));const tx=el("div");tx.append(el("p","eyebrow",c.lv[L]),el("h3","",c.t[L]),el("p","",c.how[L]));d.append(b,tx);return d}))}
+function faq(){$("#faqs").replaceChildren(...FAQ.map((f,i)=>{const d=el("details");if(!i)d.open=true;d.append(el("summary","",f.q[L]),el("p","",f.a[L]));return d}))}
+
+/* ---------- curriculum ---------- */
+function program(){
+ const G=PROGRAM;
+ $("#map").replaceChildren(...G.stages.map(st=>{const c=el("div","col "+st.id),hd=el("div","stage-hd");
+  hd.append(el("h3","",st.t[L]),el("p","",st.s[L]));
+  const cards=el("div","cards");cards.append(...st.sessions.map(n=>{const s=G.sessions[n],b=el("button","sc"+(n===6?" hl":""));b.type="button";
+   b.setAttribute("aria-pressed",n===sel);b.setAttribute("aria-controls","detail");
+   const kw=el("span","kw");s.k[L].forEach(x=>kw.append(el("span","",x)));
+   const tx=el("span","tx");tx.append(el("b","",s.t[L]),kw);
+   b.append(el("span","num",n),tx);
+   b.onclick=()=>{sel=n;program();$("#detail").scrollIntoView({behavior:"smooth",block:"nearest"})};return b}));
+  c.append(hd,cards);return c}));
+ const s=G.sessions[sel],d=$("#detail"),dl=el("ul");dl.append(...s.d[L].map(x=>el("li","",x)));
+ const hdr=el("div","dh"),ht=el("div");ht.append(el("p","eyebrow",`${T.sess[L](sel)} · ${T.mins[L]}`),el("h3","",s.t[L]));
+ hdr.append(el("span","num big",sel),ht);
+ const c1=el("div","db"),c2=el("div","db");
+ c1.append(el("p","eyebrow",T.learn[L]),dl);c2.append(el("p","eyebrow",T.aud[L]),el("p","",s.a[L]));
+ d.replaceChildren(hdr,c1,c2);
+ $("#bands").replaceChildren(...G.bands.map((x,i)=>{const b=el("div","band"+(i?" solid":"")),u=el("ul");u.append(...x.d[L].map(t=>el("li","",t)));
+  const l=el("div");l.append(el("h3","",x.t[L]),el("p","bm",x.m[L]));const m=el("div");m.append(el("p","bs",x.s[L]),u);b.append(l,m);return b}))}
+
+/* ---------- in the room ---------- */
 function gallery(){
- $("#stat").textContent=T.stat[L](STAT);
+ $("#rstat").textContent=T.rstat[L](STAT);
  $("#sessions").replaceChildren(...Object.keys(SESSIONS).map(k=>{const s=SESSIONS[k],ps=PHOTOS.filter(p=>p.session===k);
   const sec=el("div","sess"),h=el("h3");h.append(el("span","",s.t[L]),el("span","meta",`${s.date} · ${T.people[L](s.n)}`));
-  const row=el("div","row");row.style.setProperty("--h",260);
+  const row=el("div","row");row.style.setProperty("--h",250);
   row.append(...ps.map(p=>{const b=el("button","shot");b.type="button";b.style.setProperty("--r",p.ratio);
    const i=el("img");i.src=`photos/${p.file}_s.jpg`;i.alt=p.alt[L];i.loading="lazy";b.append(i);b.onclick=()=>openPhoto(PHOTOS.indexOf(p));return b}));
   sec.append(h,row);return sec}))}
@@ -46,25 +113,7 @@ P.querySelector(".px").onclick=()=>P.close();
 P.addEventListener("click",e=>{if(e.target===P)P.close()});
 P.addEventListener("keydown",e=>{if(e.key==="ArrowRight")openPhoto(pi+1);if(e.key==="ArrowLeft")openPhoto(pi-1)});
 
-/* ---------- Program ---------- */
-function program(){
- const G=PROGRAM;
- $("#map").replaceChildren(...G.stages.map(st=>{const c=el("div","stage-col "+st.id),hd=el("div","stage-hd");
-  hd.append(el("h3","",st.t[L]),el("p","",st.s[L]));
-  const cards=el("div","cards");cards.append(...st.sessions.map(n=>{const s=G.sessions[n],b=el("button","sc");b.type="button";
-   b.setAttribute("aria-pressed",n===sel);b.setAttribute("aria-controls","detail");
-   b.append(el("span","num",n),el("b","",s.t[L]),el("span","kw",s.k[L].join(" · ")));
-   b.onclick=()=>{sel=n;program();if(innerWidth<=820)$("#detail").scrollIntoView({behavior:"smooth",block:"nearest"})};return b}));
-  c.append(hd,cards);return c}));
- const s=G.sessions[sel],d=$("#detail"),dl=el("ul");dl.append(...s.d[L].map(x=>el("li","",x)));
- const meta=el("dl");meta.append(el("dt","",T.aud[L]),el("dd","",s.a[L]));
- const hdr=el("div","dh");hdr.append(el("p","eyebrow",`${T.sess[L](sel)} · ${T.mins[L]}`),el("h3","",s.t[L]));
- const body=el("div","db");body.append(el("p","eyebrow",T.learn[L]),dl,meta);
- d.replaceChildren(hdr,body);
- $("#bands").replaceChildren(...G.bands.map((x,i)=>{const b=el("div","band"+(i?" dark":"")),u=el("ul");u.append(...x.d[L].map(t=>el("li","",t)));
-  const l=el("div");l.append(el("h3","",x.t[L]),el("p","",x.s[L]),el("p","bm",x.m[L]));b.append(l,u);return b}))}
-
-/* ---------- Showcase ---------- */
+/* ---------- student work ---------- */
 function card(w){
  const b=el("button","work"+(w.ratio<1?" tall":""));b.type="button";b.style.setProperty("--r",w.ratio);b.style.setProperty("--n",FRAMES);
  const f=el("div","frame"),img=el("img");img.src=`media/${w.id}.jpg`;img.alt="";img.loading="lazy";
@@ -80,21 +129,23 @@ function works(){
  $("#filters").replaceChildren(chips(SHORT,group,k=>group=k),chips(TYPES,type,k=>type=k));
  const ws=list();$("#count").textContent=T.count[L](ws.length);
  $("#wall").replaceChildren(...Object.keys(COHORTS).filter(c=>ws.some(w=>w.cohort===c)).map(c=>{const sec=el("div","cohort");sec.append(el("h3","",COHORTS[c][L]));
-  [ws.filter(w=>w.cohort===c&&w.ratio>=1),ws.filter(w=>w.cohort===c&&w.ratio<1)].forEach((r,i)=>{if(!r.length)return;const row=el("div","row");row.style.setProperty("--h",i?420:r.length<5?330:240);row.append(...r.map(card));sec.append(row)});return sec}));
+  [ws.filter(w=>w.cohort===c&&w.ratio>=1),ws.filter(w=>w.cohort===c&&w.ratio<1)].forEach((r,i)=>{if(!r.length)return;const row=el("div","row");row.style.setProperty("--h",i?380:250);row.append(...r.map(card));sec.append(row)});return sec}));
  if(!ws.length)$("#wall").append(el("p","none",T.none[L]))}
 
 function render(){
  document.documentElement.lang=L?"en":"zh-CN";document.title=T.title[L];
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t][L]);
- $("#lang").textContent=L?"中文":"English";
+ $("#lang").textContent=L?"中文":"EN";
  $("#nav").replaceChildren(...NAV.map(n=>{const a=el("a","",n.t[L]);a.href=n.href;return a}));
- gallery();program();works();
+ hero();outcomes();program();certs();works();gallery();faq();
  $(".x").textContent=T.close[L];$("[data-d='-1']").textContent=T.prev[L];$("[data-d='1']").textContent=T.next[L];
  $("[data-p='-1']").textContent=T.pprev[L];$("[data-p='1']").textContent=T.pnext[L];$(".px").textContent=T.close[L];url()}
 
 /* nav highlight */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll("section.block").forEach(s=>io.observe(s));
+NAV.forEach(n=>io.observe(document.querySelector(n.href)));
+/* header turns solid once past the hero */
+const bar=$(".bar");new IntersectionObserver(([e])=>bar.classList.toggle("solid",!e.isIntersecting&&e.boundingClientRect.top<0)).observe($(".hero h1"));
 
 /* film player */
 const D=$("#player"),V=$("#player video");
