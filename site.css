@@ -227,3 +227,5 @@ aside:focus-visible{outline:0}
 }
 @media(max-width:520px){.outs,.advanced .cards{grid-template-columns:1fr}.skills .cards{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
+
+h1 span{display:block;text-wrap:balance}
