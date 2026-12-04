@@ -30,7 +30,7 @@ const T={
  sub:["面向代理商团队的直播实操课：行业洞察、Seedance 核心技巧、分行业进阶。学员在课上直接做片。","Live, hands-on training for agency teams: industry insight, core Seedance skills and industry deep-dives. Participants make real films in class."],
  cta1:["查看课程","Explore the curriculum"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
  k1:["节直播课","live sessions"],k2:["分钟一节","minutes each"],k3:["人次已参加","attendances so far"],k4:["支学员作品","student films"],
- logosLede:["已为这些团队开课","Delivered for teams at"],
+ logosLede:["已为全球头部代理商和品牌开课","Delivered for Top Agencies and Brands Globally"],
  oKick:["学完能做什么","Outcomes"],oTitle:["课程结束时，你的团队能够","By the end, your team will be able to"],
  cKick:["课程地图","Curriculum"],cTitle:["一条路径：洞察、技巧、行业进阶","One path: insight, skills, industry craft"],
  cLede:["10 节直播课，每节 60 分钟，外加 Master Class 和定制培训。点任意一节查看内容。","10 live sessions of 60 minutes, plus a Master Class and customized training. Select any session to see what it covers."],
