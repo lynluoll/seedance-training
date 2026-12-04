@@ -1,5 +1,5 @@
 /* Seedance Ads Academy. Text is [zh, en]; English is the default (?lang=zh for Chinese). */
-const NAV=[{href:"#curriculum",t:["课程","Curriculum"]},{href:"#certificates",t:["证书","Certificates"]},{href:"#works",t:["学员作品","Student work"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
+const NAV=[{href:"#curriculum",t:["课程","Curriculum"]},{href:"#rewards",t:["奖励","Rewards"]},{href:"#works",t:["学员作品","Student work"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
 const SESSIONS={ // Workshop Plan table (Base QikvbagbeazcdesCDqcmr2iKy7c / tblq76op00tQRc2J), Actual Attendees
  "wpp-london":{t:["WPP · 伦敦线下培训","WPP · London, in person"],date:"2026.11.25",n:90},
  "hakuhodo":{t:["Hakuhodo · 东京决策层学习会","Hakuhodo · Tokyo leadership session"],date:"2026.10.29",n:20},
@@ -14,15 +14,16 @@ const OUTS=[
  {n:"3",t:["用镜头语言写分镜式提示词","Write shot-by-shot prompts in real camera language"],d:["运镜、多镜头衔接、节奏和叙事，一条提示词写清楚。","Camera moves, multi-shot sequences, pacing and story in one prompt."]},
  {n:"4",t:["让产品、人物和品牌风格前后一致","Keep product, character and brand consistent"],d:["参考图和参考视频各司其职，包装和人脸不再跑偏。","Use reference images and videos for what each does best, so packaging and faces hold."]},
  {n:"5–6",t:["从 brief 做到成片，再批量出投放变体","Go from brief to finished film, then to variants"],d:["品牌片走分镜工作流；效果广告从洞察出发，用 Symphony 快速出变体。","Storyboard brand films; turn performance insight into hooks and quick Symphony variants."]}];
+const ICON={award:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>',gift:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>'};
 const CERTS=[
- {lv:["一级","Level 1"],t:["Seedance 通用证书","Seedance General Certificate"],how:["完成 Seedance 基础课程并通过考核","Complete the Seedance foundational course and assessment"]},
- {lv:["二级","Level 2"],t:["Seedance Symphony 专项证书","Seedance Specialized Symphony Certificate"],how:["完成 Symphony 专项课程并交付实操任务","Complete the Symphony specialization and a hands-on task"]}];
+ {ic:"award",t:["数字证书","Digital Certificate"],d:["符合条件且完成培训的学员可获得结业证书。证书分两级：先拿 Seedance 通用证书，再拿 Symphony 专项证书。","Certificate of Completion for eligible participants who complete the training. Two levels stack: the Seedance General Certificate, then the Specialized Symphony Certificate."],w:["完成即发","On completion"]},
+ {ic:"gift",t:["US$30 Amazon 电子礼券","US$30 Amazon e-voucher"],d:["符合条件的直播课学员，完成问卷并通过 Knowledge Check 即可获得。","For eligible live attendees who complete the survey and pass the Knowledge Check."],w:["24 小时内","Within 24 hours"]}];
 const FAQ=[
  {q:["课程适合谁？","Who is the Academy for?"],a:["代理商的创意、制作、策略、项目经理和管理层。第 1 节适合所有人；第 2–6 节面向创意和制作；第 7–10 节按客户所在行业挑选。","Agency creatives, production, strategists, project managers and leadership. Session 1 is for everyone; sessions 2–6 are for creatives and production; sessions 7–10 are chosen by the industries your clients are in."]},
  {q:["课程怎么上？","How is it delivered?"],a:["标准课程是 10 节直播课，每节 60 分钟。Master Class 和定制培训每场 60–90 分钟。","The standard course is 10 live sessions of 60 minutes each. Master Classes and customized training run 60–90 minutes per session."]},
  {q:["课上用什么工具？","What tools will we use?"],a:["围绕 Seedance 视频生成模型，基础技巧课在 Symphony 上动手实操。","Everything is built around the Seedance video model, and the foundational sessions are hands-on in Symphony."]},
  {q:["可以按我们团队的需求定制吗？","Can it be tailored to our team?"],a:["可以。定制培训基于你们客户的真实 brief：需求诊断、流程设计、现场排查和修正，可加半天动手实验室。","Yes. Customized training works on your client’s real brief: needs diagnosis, workflow design and on-site troubleshooting, with an optional half-day hands-on lab."]},
- {q:["学员能拿到证书吗？","Do participants get a certificate?"],a:["证书分两级：完成基础课程并通过考核获得通用证书；完成 Symphony 专项和实操任务获得专项证书。","There are two levels: the General Certificate for the foundational course and assessment, and the Specialized Symphony Certificate for the Symphony specialization and a hands-on task."]}];
+ {q:["学员能拿到证书吗？","Do participants get a certificate?"],a:["能。完成培训即发数字结业证书，分两级：Seedance 通用证书和 Symphony 专项证书。符合条件的直播课学员完成问卷并通过 Knowledge Check，24 小时内还会收到 US$30 Amazon 电子礼券。","Yes. Everyone who completes the training gets a digital Certificate of Completion, in two levels: the Seedance General Certificate and the Specialized Symphony Certificate. Eligible live attendees who complete the survey and pass the Knowledge Check also receive a US$30 Amazon e-voucher within 24 hours."]}];
 const T={
  eyebrow:["Seedance Ads Academy · 面向代理商的 AI 视频广告课程","Seedance Ads Academy · AI video-ad training for agencies"],
  h1a:["用 AI 视频做广告。","Make ads with AI video."],h1b:["从 brief 到成片。","From brief to final cut."],
@@ -34,7 +35,7 @@ const T={
  cKick:["课程地图","Curriculum"],cTitle:["一条路径：洞察、技巧、行业进阶","One path: insight, skills, industry craft"],
  cLede:["10 节直播课，每节 60 分钟，外加 Master Class 和定制培训。点任意一节查看内容。","10 live sessions of 60 minutes, plus a Master Class and customized training. Select any session to see what it covers."],
  sess:[n=>`第 ${n} 节`,n=>`Session ${n}`],mins:["60 分钟","60 mins"],aud:["适合","Who it’s for"],learn:["内容","What you’ll cover"],
- zKick:["证书","Certificates"],zTitle:["两级证书，记录学到的能力","Two credentials that stack"],zLede:["证书随课程进度叠加：先拿通用证书，再拿 Symphony 专项证书。","Credentials build on each other: earn the General Certificate first, then the Specialized Symphony Certificate."],
+ zKick:["奖励","Rewards"],zTitle:["学习、结业、创作，拿奖励。","Learn. Complete. Create. Get rewarded."],zLede:["完成课程拿证书；直播课学员完成问卷和 Knowledge Check 再得一份礼券。","Finish the course to earn your certificate. Live attendees who complete the survey and Knowledge Check also get a voucher."],
  wKick:["学员作品","Student work"],wTitle:["课上做出来的片子","Made in class"],
  wLede:["学员在 Seedance 培训和创作大赛中完成的广告短片。鼠标划过画面快速翻看，点开看完整版。","Ads made by participants in Seedance trainings and contests. Move across a frame to skim it; open it to watch in full."],
  rKick:["培训现场","In the room"],rTitle:["各地培训现场","Scenes from our sessions"],
@@ -68,10 +69,10 @@ function hero(){
    $("#reel").append(t)})}
  $("#logos").replaceChildren(...LOGOS.map(n=>el("li","",n)))}
 
-/* ---------- outcomes / certificates / faq ---------- */
+/* ---------- outcomes / rewards / faq ---------- */
 function outcomes(){$("#outs").replaceChildren(...OUTS.map(o=>{const li=el("li");li.append(el("span","on",T.sess[L](o.n)),el("h3","",o.t[L]),el("p","",o.d[L]));return li}))}
-function certs(){$("#certs").replaceChildren(...CERTS.map((c,i)=>{const d=el("div","cert"+(i?" l2":"")),b=el("div","seal");
- b.append(el("span","",i+1));const tx=el("div");tx.append(el("p","eyebrow",c.lv[L]),el("h3","",c.t[L]),el("p","",c.how[L]));d.append(b,tx);return d}))}
+function certs(){$("#certs").replaceChildren(...CERTS.map(c=>{const d=el("div","rw"),i=el("div","ic");i.innerHTML=ICON[c.ic];
+ const tx=el("div","tx");tx.append(el("h3","",c.t[L]),el("p","",c.d[L]));d.append(i,tx,el("span","pill",c.w[L]));return d}))}
 function faq(){$("#faqs").replaceChildren(...FAQ.map((f,i)=>{const d=el("details");if(!i)d.open=true;d.append(el("summary","",f.q[L]),el("p","",f.a[L]));return d}))}
 
 /* ---------- curriculum ---------- */
