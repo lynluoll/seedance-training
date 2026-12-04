@@ -1,6 +1,6 @@
 const NAV=[{href:"./",t:["学员作品","Gallery"]}]; // add a row per new section of the training site
-const COHORTS={"meetsocial-1119":["飞书深诺 · 2026 年 11 月 19 日培训","Meetsocial · trained 19 Nov 2026"],"havas-1113":["Havas · 2026 年 11 月 One Take 创作大赛","Havas · One Take contest, Nov 2026"]};
-const SHORT={all:["全部场次","All groups"],"meetsocial-1119":["飞书深诺","Meetsocial"],"havas-1113":["Havas","Havas"]};
+const COHORTS={"meetsocial-1119":["Sino · 2026 年 11 月 19 日培训","Sino · trained 19 Nov 2026"],"havas-1113":["Havas · 2026 年 11 月 One Take 创作大赛","Havas · One Take contest, Nov 2026"]};
+const SHORT={all:["全部场次","All groups"],"meetsocial-1119":["Sino","Sino"],"havas-1113":["Havas","Havas"]};
 const TYPES={all:["全部类型","All types"],product:["产品广告","Product ads"],game:["游戏广告","Game ads"],story:["概念与故事","Concept & story"]};
 const T={site:["Seedance 广告培训","Seedance Ads Training"],h1:["学员作品","Gallery"],
  lede:["学员在 Seedance 培训和创作大赛里做的短片。鼠标划过画面可以快速翻看，点开看完整版。","Films made by participants in Seedance trainings and contests. Move across a frame to skim it; open it to watch in full."],
