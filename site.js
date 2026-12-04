@@ -25,7 +25,7 @@ const FAQ=[
  {q:["可以按我们团队的需求定制吗？","Can it be tailored to our team?"],a:["可以。定制培训基于你们客户的真实 brief：需求诊断、流程设计、现场排查和修正，可加半天动手实验室。","Yes. Customized training works on your client’s real brief: needs diagnosis, workflow design and on-site troubleshooting, with an optional half-day hands-on lab."]},
  {q:["学员能拿到证书吗？","Do participants get a certificate?"],a:["能。完成培训即发数字结业证书，分两级：Seedance 通用证书和 Symphony 专项证书。符合条件的直播课学员完成问卷并通过 Knowledge Check，24 小时内还会收到 US$30 Amazon 电子礼券。","Yes. Everyone who completes the training gets a digital Certificate of Completion, in two levels: the Seedance General Certificate and the Specialized Symphony Certificate. Eligible live attendees who complete the survey and pass the Knowledge Check also receive a US$30 Amazon e-voucher within 24 hours."]}];
 const T={
- eyebrow:["Seedance Ads Academy · 面向代理商的 AI 视频广告课程","Seedance Ads Academy · AI video-ad training for agencies"],
+ eyebrow:["Seedance Ads Academy · 面向代理商和品牌的 AI 视频广告课程","Seedance Ads Academy · AI video-ad training for Agencies and Brands"],
  h1a:["用 Seedance AI 模型做广告。","Make ads with Seedance AI models."],h1b:["从 brief 到成片。","From brief to final cut."],
  sub:["面向代理商团队的直播实操课：行业洞察、Seedance 核心技巧、分行业进阶。学员在课上直接做片。","Live, hands-on training for agency teams: industry insight, core Seedance skills and industry deep-dives. Participants make real films in class."],
  cta1:["查看课程","Explore the curriculum"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
@@ -42,9 +42,9 @@ const T={
  rstat:[s=>`已完成 ${s.sessions} 场培训，${s.people} 人次参加。`,s=>`${s.sessions} sessions delivered, ${s.people} attendances so far.`],
  people:[n=>`${n} 人参加`,n=>`${n} attendees`],
  fTitle:["常见问题","Common questions"],
- ctaTitle:["把 Seedance Ads Academy 带给你的团队","Bring Seedance Ads Academy to your team"],
+ ctaTitle:["和培训专家聊聊","Talk to our training expert"],
  ctaSub:["告诉我们你的团队和客户行业，我们帮你选课程组合，或基于真实 brief 定制。","Tell us about your team and your clients’ industries. We’ll help you pick sessions, or build training around a real brief."],
- ctaBtn:["联系 BytePlus","Contact BytePlus"],
+ ctaBtn:["在新窗口打开表单","Open the form in a new tab"],
  by:["由 BytePlus 出品","by BytePlus"],
  foot:["学员作品版权归作者所有，经授权展示。","Student films belong to their makers and are shown with permission."],
  same:["同题作品","Other takes on this brief"],none:["这个组合下还没有作品。","No films here yet. Try another filter."],

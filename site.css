@@ -229,3 +229,10 @@ aside:focus-visible{outline:0}
 @media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
 
 h1 span{display:block;text-wrap:balance}
+
+/* contact form */
+.cta-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+.cta .wrap>.cta-tx{position:sticky;top:96px}
+.formbox{border:1px solid var(--edge);border-radius:var(--rad);overflow:hidden;background:#fff;height:min(980px,calc(100vh - 140px));min-height:640px}
+.formbox iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:900px){.cta-in{display:block}.cta .wrap>.cta-tx{position:static}.formbox{display:none}.cta-tx .btn{background:var(--blue);color:#fff;border-color:var(--blue)}}
