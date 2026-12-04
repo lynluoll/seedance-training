@@ -49,6 +49,7 @@ const T={
  foot:["学员作品版权归作者所有，经授权展示。","Student films belong to their makers and are shown with permission."],
  same:["同题作品","Other takes on this brief"],none:["这个组合下还没有作品。","No films here yet. Try another filter."],
  close:["关闭","Close"],prev:["上一支","Previous"],next:["下一支","Next"],pprev:["上一张","Previous"],pnext:["下一张","Next"],
+ more:[n=>`查看全部 ${n} 支作品`,n=>`View all ${n} films`],less:["收起","Show less"],
  count:[n=>`${n} 支作品`,n=>n===1?"1 film":`${n} films`],title:["Seedance Ads Academy · AI 视频广告课程","Seedance Ads Academy"]};
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
 let L=q.get("lang")==="zh"?0:1,type="all",group="all",cur=null,sel=1,pi=-1;
@@ -125,13 +126,19 @@ function card(w){
   s.style.backgroundPosition=`${Math.floor(x*FRAMES)/(FRAMES-1)*100}% 0`;h.style.left=x*100+"%";if(b.classList.contains("scrub"))t.textContent=tc(x*w.dur)};
  f.onpointerleave=()=>{b.classList.remove("scrub");t.textContent=tc(w.dur)};
  b.onclick=()=>open(w.id);return b}
+let expanded=false;const PREVIEW=8;
 function works(){
  const chips=(o,now,set)=>{const g=el("div","chips");g.append(...Object.keys(o).map(k=>{const b=el("button","",o[k][L]);b.type="button";b.setAttribute("aria-pressed",k===now);b.onclick=()=>{set(k);works()};return b}));return g};
  $("#filters").replaceChildren(chips(SHORT,group,k=>group=k),chips(TYPES,type,k=>type=k));
  const ws=list();$("#count").textContent=T.count[L](ws.length);
+ if(!expanded&&ws.length>PREVIEW){ // homepage stays compact: one grid of PREVIEW films + a button to open the full wall
+  const g=el("div","grid");g.append(...[...ws.filter(w=>w.ratio>=1),...ws.filter(w=>w.ratio<1)].slice(0,PREVIEW).map(card));
+  const m=el("button","btn ghost more",T.more[L](ws.length));m.type="button";m.onclick=()=>{expanded=true;works()};
+  $("#wall").replaceChildren(g,m);return}
  $("#wall").replaceChildren(...Object.keys(COHORTS).filter(c=>ws.some(w=>w.cohort===c)).map(c=>{const sec=el("div","cohort");sec.append(el("h3","",COHORTS[c][L]));
   [ws.filter(w=>w.cohort===c&&w.ratio>=1),ws.filter(w=>w.cohort===c&&w.ratio<1)].forEach((r,i)=>{if(!r.length)return;const row=el("div","row");row.style.setProperty("--h",i?380:250);row.append(...r.map(card));sec.append(row)});return sec}));
- if(!ws.length)$("#wall").append(el("p","none",T.none[L]))}
+ if(!ws.length)$("#wall").append(el("p","none",T.none[L]));
+ if(expanded){const m=el("button","btn ghost more",T.less[L]);m.type="button";m.onclick=()=>{expanded=false;works();$("#works").scrollIntoView()};$("#wall").append(m)}}
 
 function render(){
  document.documentElement.lang=L?"en":"zh-CN";document.title=T.title[L];

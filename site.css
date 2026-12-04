@@ -230,3 +230,11 @@ aside:focus-visible{outline:0}
 
 h1 span{display:block;text-wrap:balance}
 
+
+/* compact student-work preview */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px var(--gap)}
+.grid .work{--r:1.7778!important;max-width:none;flex:none}
+.more{display:flex;margin:40px auto 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.grid .work{align-self:start}
+.grid .cap{flex-direction:column;gap:2px}.grid .cap b{text-wrap:pretty}.grid .cap span{font-size:14px;overflow:hidden;text-overflow:ellipsis}
