@@ -26,7 +26,7 @@ const FAQ=[
  {q:["学员能拿到证书吗？","Do participants get a certificate?"],a:["能。完成培训即发数字结业证书，分两级：Seedance 通用证书和 Symphony 专项证书。符合条件的直播课学员完成问卷并通过 Knowledge Check，24 小时内还会收到 US$30 Amazon 电子礼券。","Yes. Everyone who completes the training gets a digital Certificate of Completion, in two levels: the Seedance General Certificate and the Specialized Symphony Certificate. Eligible live attendees who complete the survey and pass the Knowledge Check also receive a US$30 Amazon e-voucher within 24 hours."]}];
 const T={
  eyebrow:["Seedance Ads Academy · 面向代理商的 AI 视频广告课程","Seedance Ads Academy · AI video-ad training for agencies"],
- h1a:["用 AI 视频做广告。","Make ads with AI video."],h1b:["从 brief 到成片。","From brief to final cut."],
+ h1a:["用 Seedance AI 模型做广告。","Make ads with Seedance AI models."],h1b:["从 brief 到成片。","From brief to final cut."],
  sub:["面向代理商团队的直播实操课：行业洞察、Seedance 核心技巧、分行业进阶。学员在课上直接做片。","Live, hands-on training for agency teams: industry insight, core Seedance skills and industry deep-dives. Participants make real films in class."],
  cta1:["查看课程","Explore the curriculum"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
  k1:["节直播课","live sessions"],k2:["分钟一节","minutes each"],k3:["人次已参加","attendances so far"],k4:["支学员作品","student films"],
