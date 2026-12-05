@@ -1,5 +1,5 @@
 /* Seedance Ads Academy. Text is [zh, en]; English is the default (?lang=zh for Chinese). */
-const NAV=[{href:"#curriculum",t:["课程","Curriculum"]},{href:"#rewards",t:["奖励","Rewards"]},{href:"#works",t:["学员作品","Student work"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
+const NAV=[{href:"#curriculum",t:["课程","Programs"]},{href:"#rewards",t:["奖励","Rewards"]},{href:"#works",t:["学员作品","Student work"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
 const SESSIONS={ // Workshop Plan table (Base QikvbagbeazcdesCDqcmr2iKy7c / tblq76op00tQRc2J), Actual Attendees
  "wpp-london":{t:["WPP · 伦敦线下培训","WPP · London, in person"],date:"2026.11.25",n:90},
  "hakuhodo":{t:["Hakuhodo · 东京决策层学习会","Hakuhodo · Tokyo leadership session"],date:"2026.10.29",n:20},
@@ -28,12 +28,12 @@ const T={
  eyebrow:["Seedance Ads Academy · 面向代理商和品牌的 AI 视频广告课程","Seedance Ads Academy · AI video-ad training for Agencies and Brands"],
  h1a:["用 Seedance AI 模型做广告。","Make ads with Seedance AI models."],h1b:["从 brief 到成片。","From brief to final cut."],
  sub:["面向代理商团队的直播实操课：行业洞察、Seedance 核心技巧、分行业进阶。学员在课上直接做片。","Live, hands-on training for agency teams: industry insight, core Seedance skills and industry deep-dives. Participants make real films in class."],
- cta1:["查看课程","Explore the curriculum"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
+ cta1:["查看课程","Explore the programs"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
  k1:["节直播课","live sessions"],k2:["分钟一节","minutes each"],k3:["人次参与","participants"],k4:["学员作品","student films"],
  logosLede:["已为全球头部代理商和品牌开课","Delivered for Top Agencies and Brands Globally"],
  oKick:["学完能做什么","Outcomes"],oTitle:["课程结束时，你的团队能够","By the end, your team will be able to"],
- cKick:["课程地图","Curriculum"],cTitle:["一条路径：洞察、技巧、行业进阶","One path: insight, skills, industry craft"],
- cLede:["10 节直播课，每节 60 分钟，外加 Master Class 和定制培训。点任意一节查看内容。","10 live sessions of 60 minutes, plus a Master Class and customized training. Select any session to see what it covers."],
+ cKick:["课程","Programs"],cTitle:["三种培训方式","Three ways to train"],
+ cLede:["标准课程、Master Class 和定制培训，按团队需要组合。","Standard training, Master Classes and customized training. Mix them to fit your team."],
  sess:[n=>`第 ${n} 节`,n=>`Session ${n}`],mins:["60 分钟","60 mins"],aud:["适合","Who it’s for"],learn:["内容","What you’ll cover"],
  zKick:["奖励","Rewards"],zTitle:["学习、结业、创作，拿奖励。","Learn. Complete. Create. Get rewarded."],zLede:["完成课程拿证书；直播课学员完成问卷和 Knowledge Check 再得一份礼券。","Finish the course to earn your certificate. Live attendees who complete the survey and Knowledge Check also get a voucher."],
  wKick:["学员作品","Student work"],wTitle:["课上做出来的片子","Made in class"],
@@ -77,25 +77,16 @@ function certs(){$("#certs").replaceChildren(...CERTS.map(c=>{const d=el("div","
 function faq(){$("#faqs").replaceChildren(...FAQ.map((f,i)=>{const d=el("details");if(!i)d.open=true;d.append(el("summary","",f.q[L]),el("p","",f.a[L]));return d}))}
 
 /* ---------- curriculum ---------- */
+const TRACKS=[
+ {t:["Standard Training","Standard Training"],m:["10 节直播课 · 每节 60 分钟","10 live sessions · 60 mins each"],s:["从行业洞察到动手技巧，再到按行业进阶。","From industry insight to hands-on skills, then craft for your clients’ industries."],
+  d:[["行业洞察：AI 视频广告趋势与安全合规","基础技巧：在 Symphony 上动手练提示词、运镜、参考图和一致性","行业进阶：美妆、食品饮料、时尚、汽车与电子"],["Industry insight: video-ad trends, safety and compliance","Foundational skills: hands-on prompting, camera, references and consistency in Symphony","Industry advanced: beauty, food & beverage, fashion, automotive & electronics"]]},
+ {t:["Master Class","Master Class"],m:["每场 60–90 分钟","60–90 mins per session"],s:["一线 AI 广告创作者完整拆解一条真实广告。","A leading AI ad creator breaks down one real ad, end to end."],
+  d:[["从 brief、提示词、素材到成片和上线","学到可直接复用的工作流"],["From brief, prompts and assets to final cut and launch","A workflow your team can reuse"]]},
+ {t:["Customized Training","Customized Training"],m:["每场 60–90 分钟 · 按需定制","60–90 mins · built around your needs"],s:["围绕你们客户的真实 brief 共创。","Co-creation on your client’s real brief."],
+  d:[["需求诊断、流程设计、现场排查和修正","可选半天动手实验室"],["Needs diagnosis, workflow design, on-site troubleshooting","Optional half-day hands-on lab"]]}];
 function program(){
- const G=PROGRAM;
- $("#map").replaceChildren(...G.stages.map(st=>{const c=el("div","col "+st.id),hd=el("div","stage-hd");
-  hd.append(el("h3","",st.t[L]),el("p","",st.s[L]));
-  const cards=el("div","cards");cards.append(...st.sessions.map(n=>{const s=G.sessions[n],b=el("button","sc"+(n===6?" hl":""));b.type="button";
-   b.setAttribute("aria-pressed",n===sel);b.setAttribute("aria-controls","detail");
-   const kw=el("span","kw");s.k[L].forEach(x=>kw.append(el("span","",x)));
-   const tx=el("span","tx");tx.append(el("b","",s.t[L]),kw);
-   b.append(el("span","num",n),tx);
-   b.onclick=()=>{sel=n;program();$("#detail").scrollIntoView({behavior:"smooth",block:"nearest"})};return b}));
-  c.append(hd,cards);return c}));
- const s=G.sessions[sel],d=$("#detail"),dl=el("ul");dl.append(...s.d[L].map(x=>el("li","",x)));
- const hdr=el("div","dh"),ht=el("div");ht.append(el("p","eyebrow",`${T.sess[L](sel)} · ${T.mins[L]}`),el("h3","",s.t[L]));
- hdr.append(el("span","num big",sel),ht);
- const c1=el("div","db"),c2=el("div","db");
- c1.append(el("p","eyebrow",T.learn[L]),dl);c2.append(el("p","eyebrow",T.aud[L]),el("p","",s.a[L]));
- d.replaceChildren(hdr,c1,c2);
- $("#bands").replaceChildren(...G.bands.map((x,i)=>{const b=el("div","band"+(i?" solid":"")),u=el("ul");u.append(...x.d[L].map(t=>el("li","",t)));
-  const l=el("div");l.append(el("h3","",x.t[L]),el("p","bm",x.m[L]));const m=el("div");m.append(el("p","bs",x.s[L]),u);b.append(l,m);return b}))}
+ $("#tracks").replaceChildren(...TRACKS.map((x,i)=>{const c=el("div","track-card"+(i===2?" hl":"")),u=el("ul");u.append(...x.d[L].map(t=>el("li","",t)));
+  c.append(el("span","tn",String(i+1).padStart(2,"0")),el("h3","",x.t[L]),el("p","tm",x.m[L]),el("p","ts",x.s[L]),u);return c}))}
 
 /* ---------- in the room ---------- */
 let roomOpen=false;
