@@ -4,7 +4,7 @@ const SESSIONS={ // Workshop Plan table (Base QikvbagbeazcdesCDqcmr2iKy7c / tblq
  "wpp-london":{t:["WPP · 伦敦线下培训","WPP · London, in person"],date:"2026.11.25",n:90},
  "hakuhodo":{t:["Hakuhodo · 东京决策层学习会","Hakuhodo · Tokyo leadership session"],date:"2026.10.29",n:20},
  "dentsu":{t:["Dentsu · 产品培训","Dentsu · product training"],date:"2026.11.12",n:13}};
-const STAT={sessions:8,people:357,asof:"2026-12-04"}; // update by hand after each session
+const STAT={sessions:8,people:"1500+",films:"500+",asof:"2026-12-05"}; // update by hand after each session
 const LOGOS=["WPP","Havas","Dentsu","Hakuhodo","Sino"];
 const COHORTS={"meetsocial-1119":["Sino · 2026 年 11 月 19 日培训","Sino · trained 19 Nov 2026"],"havas-1113":["Havas · 2026 年 11 月 One Take 创作大赛","Havas · One Take contest, Nov 2026"]};
 const SHORT={all:["全部","All"],"meetsocial-1119":["Sino","Sino"],"havas-1113":["Havas","Havas"]};
@@ -29,7 +29,7 @@ const T={
  h1a:["用 Seedance AI 模型做广告。","Make ads with Seedance AI models."],h1b:["从 brief 到成片。","From brief to final cut."],
  sub:["面向代理商团队的直播实操课：行业洞察、Seedance 核心技巧、分行业进阶。学员在课上直接做片。","Live, hands-on training for agency teams: industry insight, core Seedance skills and industry deep-dives. Participants make real films in class."],
  cta1:["查看课程","Explore the curriculum"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
- k1:["节直播课","live sessions"],k2:["分钟一节","minutes each"],k3:["人次已参加","attendances so far"],k4:["支学员作品","student films"],
+ k1:["节直播课","live sessions"],k2:["分钟一节","minutes each"],k3:["人次参与","participants"],k4:["学员作品","student films"],
  logosLede:["已为全球头部代理商和品牌开课","Delivered for Top Agencies and Brands Globally"],
  oKick:["学完能做什么","Outcomes"],oTitle:["课程结束时，你的团队能够","By the end, your team will be able to"],
  cKick:["课程地图","Curriculum"],cTitle:["一条路径：洞察、技巧、行业进阶","One path: insight, skills, industry craft"],
@@ -39,7 +39,7 @@ const T={
  wKick:["学员作品","Student work"],wTitle:["课上做出来的片子","Made in class"],
  wLede:["学员在 Seedance 培训和创作大赛中完成的广告短片。鼠标划过画面快速翻看，点开看完整版。","Ads made by participants in Seedance trainings and contests. Move across a frame to skim it; open it to watch in full."],
  rKick:["培训现场","In the room"],rTitle:["各地培训现场","Scenes from our sessions"],
- rstat:[s=>`已完成 ${s.sessions} 场培训，${s.people} 人次参加。`,s=>`${s.sessions} sessions delivered, ${s.people} attendances so far.`],
+ rstat:[s=>`已完成 ${s.sessions} 场培训，${s.people} 人次参与。`,s=>`${s.sessions} sessions delivered, ${s.people} participants so far.`],
  people:[n=>`${n} 人参加`,n=>`${n} attendees`],
  fTitle:["常见问题","Common questions"],
  ctaTitle:["把 Seedance Ads Academy 带给你的团队","Bring Seedance Ads Academy to your team"],
@@ -60,7 +60,7 @@ function url(){const p=new URLSearchParams();if(!L)p.set("lang","zh");if(cur)p.s
 
 /* ---------- hero ---------- */
 function hero(){
- const k=[[10,T.k1],[60,T.k2],[STAT.people,T.k3],[WORKS.length,T.k4]];
+ const k=[[10,T.k1],[60,T.k2],[STAT.people,T.k3],[STAT.films,T.k4]];
  $("#kpis").replaceChildren(...k.map(([n,t])=>{const d=el("div");d.append(el("dd","",n),el("dt","",t[L]));return d}));
  if(!$("#reel").childElementCount){ // built once; two rows drifting in opposite directions
   const ws=WORKS.slice(),half=Math.ceil(ws.length/2);
