@@ -10,7 +10,7 @@ const COHORTS={"meetsocial-1119":["Sino · 2026 年 11 月 19 日培训","Sino �
 const SHORT={all:["全部","All"],"meetsocial-1119":["Sino","Sino"],"havas-1113":["Havas","Havas"]};
 const TYPES={all:["全部类型","All types"],product:["产品广告","Product ads"],game:["游戏广告","Game ads"],story:["概念与故事","Concept & story"]};
 const OUTS=[
- {n:"2",t:["知道 Seedance 擅长什么、在哪会出错","Know what Seedance does well, and where it breaks"],d:["选对模型和流程，从草稿到成片少走弯路。","Pick the right model and workflow, and get from draft to final faster."]},
+ {n:"2",t:["知道 Seedance 在广告制作中擅长什么","Know what Seedance does well in ads production"],d:["选对模型和流程，从草稿到成片少走弯路。","Pick the right model and workflow, and get from draft to final faster."]},
  {n:"3",t:["用镜头语言写分镜式提示词","Write shot-by-shot prompts in real camera language"],d:["运镜、多镜头衔接、节奏和叙事，一条提示词写清楚。","Camera moves, multi-shot sequences, pacing and story in one prompt."]},
  {n:"4",t:["让产品、人物和品牌风格前后一致","Keep product, character and brand consistent"],d:["参考图和参考视频各司其职，包装和人脸不再跑偏。","Use reference images and videos for what each does best, so packaging and faces hold."]},
  {n:"5–6",t:["从 brief 做到成片，再批量出投放变体","Go from brief to finished film, then to variants"],d:["品牌片走分镜工作流；效果广告从洞察出发，用 Symphony 快速出变体。","Storyboard brand films; turn performance insight into hooks and quick Symphony variants."]}];
