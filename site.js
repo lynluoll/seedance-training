@@ -50,7 +50,7 @@ const T={
  foot:["学员作品版权归作者所有，经授权展示。","Student films belong to their makers and are shown with permission."],
  same:["同题作品","Other takes on this brief"],none:["这个组合下还没有作品。","No films here yet. Try another filter."],
  close:["关闭","Close"],prev:["上一支","Previous"],next:["下一支","Next"],pprev:["上一张","Previous"],pnext:["下一张","Next"],
- morePh:[n=>`查看全部 ${n} 张现场照片`,n=>`View all ${n} photos`],more:[n=>`查看全部 ${n} 支作品`,n=>`View all ${n} films`],less:["收起","Show less"],
+ like:["点赞","Like"],morePh:[n=>`查看全部 ${n} 张现场照片`,n=>`View all ${n} photos`],more:[n=>`查看全部 ${n} 支作品`,n=>`View all ${n} films`],less:["收起","Show less"],
  count:[n=>`${n} 支作品`,n=>n===1?"1 film":`${n} films`],title:["Seedance Ads Academy · AI 视频广告课程","Seedance Ads Academy"]};
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
 let L=q.get("lang")==="zh"?0:1,type="all",group="all",cur=null,sel=1,pi=-1;
@@ -117,15 +117,35 @@ P.addEventListener("keydown",e=>{if(e.key==="ArrowRight")openPhoto(pi+1);if(e.ke
 
 /* ---------- student work ---------- */
 function card(w){
- const b=el("button","work"+(w.ratio<1?" tall":""));b.type="button";b.style.setProperty("--r",w.ratio);b.style.setProperty("--n",FRAMES);
+ const b=el("div","work"+(w.ratio<1?" tall":""));b.style.setProperty("--r",w.ratio);b.style.setProperty("--n",FRAMES);
+ const o=el("button","wb");o.type="button";
  const f=el("div","frame"),img=el("img");img.src=`media/${w.id}.jpg`;img.alt="";img.loading="lazy";
  const s=el("div","strip"),h=el("div","head-line"),t=el("div","tc",tc(w.dur));f.append(img,s,h,t);
- const c=el("div","cap");c.append(el("b","",w.title[L]),el("span","",w.author));b.append(f,c);
+ const c=el("div","cap");c.append(el("b","",w.title[L]),el("span","",w.author));o.append(f,c);b.append(o,likeBtn(w.id));
  f.onpointerenter=e=>{if(e.pointerType!=="mouse")return;const i=new Image();i.onload=()=>{s.style.backgroundImage=`url(${i.src})`;if(f.matches(":hover"))b.classList.add("scrub")};i.src=`media/${w.id}_strip.jpg`};
  f.onpointermove=e=>{const r=f.getBoundingClientRect(),x=Math.min(.999,Math.max(0,(e.clientX-r.left)/r.width));
   s.style.backgroundPosition=`${Math.floor(x*FRAMES)/(FRAMES-1)*100}% 0`;h.style.left=x*100+"%";if(b.classList.contains("scrub"))t.textContent=tc(x*w.dur)};
  f.onpointerleave=()=>{b.classList.remove("scrub");t.textContent=tc(w.dur)};
- b.onclick=()=>open(w.id);return b}
+ o.onclick=()=>open(w.id);return b}
+
+/* ---------- likes: anonymous counters (one like per browser), stored on abacus.jasoncameron.dev ---------- */
+const LIKE_API="https://abacus.jasoncameron.dev",LIKE_NS="seedance-ads-academy",likes={},liked=new Set(JSON.parse(localStorage.getItem("liked")||"[]"));
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.4 4.1 6.7C19.5 16.4 12 21 12 21z"/></svg>';
+function likeBtn(id){const b=el("button","like");b.type="button";b.dataset.like=id;b.innerHTML=HEART+"<span></span>";b.onclick=e=>{e.stopPropagation();doLike(id)};paintLike(b);return b}
+function paintLike(b){const id=b.dataset.like,on=liked.has(id);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+ b.querySelector("span").textContent=likes[id]??"";b.setAttribute("aria-label",`${T.like[L]}${likes[id]!=null?` (${likes[id]})`:""}`)}
+const paintAll=id=>document.querySelectorAll(`[data-like="${id}"]`).forEach(paintLike);
+async function doLike(id){if(liked.has(id))return;liked.add(id);localStorage.setItem("liked",JSON.stringify([...liked]));likes[id]=(likes[id]||0)+1;paintAll(id);
+ try{const r=await fetch(`${LIKE_API}/hit/${LIKE_NS}/film-${id}`);const j=await r.json();if(typeof j.value==="number"){likes[id]=j.value;paintAll(id)}}catch{}}
+// abacus allows 30 requests / 10 s per IP: only fetch films on screen, cache 60 s, retry once after a 429
+const LC=JSON.parse(sessionStorage.getItem("likeCache")||"{}"),asked=new Set();
+Object.entries(LC).forEach(([id,[v,t]])=>{if(Date.now()-t<6e4){likes[id]=v;asked.add(id)}});
+async function getLike(id,retry=true){const r=await fetch(`${LIKE_API}/get/${LIKE_NS}/film-${id}`);
+ if(r.status===429&&retry){await new Promise(z=>setTimeout(z,11e3));return getLike(id,false)}
+ const j=await r.json();return typeof j.value==="number"?j.value:0}
+async function loadLikes(){const ids=[...new Set([...document.querySelectorAll("[data-like]")].map(b=>b.dataset.like))].filter(id=>!asked.has(id));
+ ids.forEach(id=>asked.add(id));
+ for(const id of ids){try{likes[id]=await getLike(id);LC[id]=[likes[id],Date.now()];sessionStorage.setItem("likeCache",JSON.stringify(LC))}catch{asked.delete(id)}paintAll(id)}}
 let expanded=false;const PREVIEW=8;
 function works(){
  const chips=(o,now,set)=>{const g=el("div","chips");g.append(...Object.keys(o).map(k=>{const b=el("button","",o[k][L]);b.type="button";b.setAttribute("aria-pressed",k===now);b.onclick=()=>{set(k);works()};return b}));return g};
@@ -134,10 +154,11 @@ function works(){
  if(!expanded&&ws.length>PREVIEW){ // homepage stays compact: one grid of PREVIEW films + a button to open the full wall
   const g=el("div","grid");g.append(...[...ws.filter(w=>w.ratio>=1),...ws.filter(w=>w.ratio<1)].slice(0,PREVIEW).map(card));
   const m=el("button","btn ghost more",T.more[L](ws.length));m.type="button";m.onclick=()=>{expanded=true;works()};
-  $("#wall").replaceChildren(g,m);return}
+  $("#wall").replaceChildren(g,m);setTimeout(loadLikes);return}
  $("#wall").replaceChildren(...Object.keys(COHORTS).filter(c=>ws.some(w=>w.cohort===c)).map(c=>{const sec=el("div","cohort");sec.append(el("h3","",COHORTS[c][L]));
   [ws.filter(w=>w.cohort===c&&w.ratio>=1),ws.filter(w=>w.cohort===c&&w.ratio<1)].forEach((r,i)=>{if(!r.length)return;const row=el("div","row");row.style.setProperty("--h",i?380:250);row.append(...r.map(card));sec.append(row)});return sec}));
  if(!ws.length)$("#wall").append(el("p","none",T.none[L]));
+ setTimeout(loadLikes);
  if(expanded){const m=el("button","btn ghost more",T.less[L]);m.type="button";m.onclick=()=>{expanded=false;works();$("#works").scrollIntoView()};$("#wall").append(m)}}
 
 function render(){
@@ -159,7 +180,7 @@ const bar=$(".bar");new IntersectionObserver(([e])=>bar.classList.toggle("solid"
 const D=$("#player"),V=$("#player video");
 function open(id){const w=WORKS.find(x=>x.id===id);if(!w)return;cur=id;
  V.poster=`media/${id}.jpg`;V.src=`media/${id}.mp4`;
- $(".kind").textContent=TYPES[w.type][L];$(".ttl").textContent=w.title[L];$(".by").textContent=`${w.author}${L?", ":"，"}${COHORTS[w.cohort][L]}`;$(".note").textContent=w.note[L];
+ $(".kind").textContent=TYPES[w.type][L];$(".ttl").textContent=w.title[L];$(".by").textContent=`${w.author}${L?", ":"，"}${COHORTS[w.cohort][L]}`;$(".note").textContent=w.note[L];$("#plike").replaceChildren(likeBtn(id));setTimeout(loadLikes);
  const rel=w.brief?WORKS.filter(x=>x.brief===w.brief&&x.id!==id):[];$(".same").hidden=!rel.length;
  $(".rel").replaceChildren(...rel.map(r=>{const b=el("button");b.type="button";const i=el("img");i.src=`media/${r.id}.jpg`;i.alt=r.title[L];b.append(i,el("span","",r.author));b.onclick=()=>open(r.id);return b}));
  if(!D.open)D.showModal();D.scrollTop=0;V.play().catch(()=>{});url()}

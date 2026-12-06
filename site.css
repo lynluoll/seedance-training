@@ -253,3 +253,14 @@ h1 span{display:block;text-wrap:balance}
 .track-card ul{margin:18px 0 0;padding:18px 0 0 18px;border-top:1px solid var(--rule);color:var(--ink2)}.track-card li{margin:6px 0}
 .track-card.hl{background:var(--wash2)}
 @media(max-width:900px){.tracks{grid-template-columns:1fr}.track-card{padding:26px}}
+
+/* likes */
+.work{position:relative}
+.wb{display:block;width:100%;text-align:left;padding:0;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.like{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;background:rgb(255 255 255/.94);color:var(--ink2);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgb(20 30 60/.12);cursor:pointer;transition:transform .15s,color .15s}
+.like svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.like span:empty{display:none}
+.like:hover{color:var(--blue)}.like:active{transform:scale(.92)}
+.like.on{color:#f2385a}.like.on svg{fill:currentColor}
+.work>.like{position:absolute;top:10px;right:10px;z-index:2}
+#plike{margin-top:14px}#plike .like{height:36px;padding:0 14px;font-size:14px;box-shadow:none;border:1px solid var(--rule)}
