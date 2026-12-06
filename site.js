@@ -13,7 +13,7 @@ const OUTS=[
  {n:"2",t:["知道 Seedance 在广告制作中擅长什么","Know what Seedance does well in ads production"],d:["选对模型和流程，从草稿到成片少走弯路。","Pick the right model and workflow, and get from draft to final faster."]},
  {n:"3",t:["用镜头语言写分镜式提示词","Write shot-by-shot prompts in real camera language"],d:["运镜、多镜头衔接、节奏和叙事，一条提示词写清楚。","Camera moves, multi-shot sequences, pacing and story in one prompt."]},
  {n:"4",t:["让产品、人物和品牌风格前后一致","Keep product, character and brand consistent"],d:["参考图和参考视频各司其职，包装和人脸不再跑偏。","Use reference images and videos for what each does best, so packaging and faces hold."]},
- {n:"5–6",t:["从 brief 做到成片，再批量出投放变体","Go from brief to finished film, then to variants"],d:["品牌片走分镜工作流；效果广告从洞察出发，用 Symphony 快速出变体。","Storyboard brand films; turn performance insight into hooks and quick Symphony variants."]}];
+ {n:"5–6",t:["从 brief 做到成片，再批量出投放变体","Go from brief to finished film, then to variants"],d:["品牌片走分镜工作流；效果广告从洞察出发，快速出投放变体。","Storyboard brand films; turn performance insight into hooks and quick variants."]}];
 const ICON={award:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>',gift:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>'};
 const CERTS=[
  {ic:"award",t:["数字证书","Digital Certificate"],d:["符合条件且完成培训的学员可获得结业证书。证书分两级：先拿 Seedance 通用证书，再拿 Symphony 专项证书。","Certificate of Completion for eligible participants who complete the training. Two levels stack: the Seedance General Certificate, then the Specialized Symphony Certificate."],w:["完成即发","On completion"]},
@@ -21,7 +21,7 @@ const CERTS=[
 const FAQ=[
  {q:["课程适合谁？","Who is the Academy for?"],a:["代理商的创意、制作、策略、项目经理和管理层。第 1 节适合所有人；第 2–6 节面向创意和制作；第 7–10 节按客户所在行业挑选。","Agency creatives, production, strategists, project managers and leadership. Session 1 is for everyone; sessions 2–6 are for creatives and production; sessions 7–10 are chosen by the industries your clients are in."]},
  {q:["课程怎么上？","How is it delivered?"],a:["60 分钟直播课，课上动手练习；课程内容按你团队的需求定制。","Live 60-minute sessions with hands-on exercises, tailored to your team’s needs."]},
- {q:["课上用什么工具？","What tools will we use?"],a:["围绕 Seedance 视频生成模型，基础技巧课在 Symphony 上动手实操。","Everything is built around the Seedance video model, and the foundational sessions are hands-on in Symphony."]},
+ {q:["课上用什么工具？","What tools will we use?"],a:["围绕 Seedance 视频生成模型。动手实操用你们已接入 Seedance 的平台；如果还没有，就用我们的 agent：Lumina 或 Symphony。","Everything is built around the Seedance video model. Hands-on work runs on your own platform if it already has Seedance built in; if not, on our agents, Lumina or Symphony."]},
  {q:["可以按我们团队的需求定制吗？","Can it be tailored to our team?"],a:["可以。定制培训基于你们客户的真实 brief：需求诊断、流程设计、现场排查和修正，可加半天动手实验室。","Yes. Customized training works on your client’s real brief: needs diagnosis, workflow design and on-site troubleshooting, with an optional half-day hands-on lab."]},
  {q:["学员能拿到证书吗？","Do participants get a certificate?"],a:["能。完成培训即发数字结业证书，分两级：Seedance 通用证书和 Symphony 专项证书。符合条件的直播课学员完成问卷并通过 Knowledge Check，24 小时内还会收到 US$30 Amazon 电子礼券（奖励形式和金额因地区而异）。","Yes. Everyone who completes the training gets a digital Certificate of Completion, in two levels: the Seedance General Certificate and the Specialized Symphony Certificate. Eligible live attendees who complete the survey and pass the Knowledge Check also receive a US$30 Amazon e-voucher within 24 hours (reward type and value may vary by region)."]}];
 const T={
@@ -79,7 +79,7 @@ function faq(){$("#faqs").replaceChildren(...FAQ.map((f,i)=>{const d=el("details
 /* ---------- curriculum ---------- */
 const TRACKS=[
  {t:["Standard Training","Standard Training"],m:["10 节直播课 · 每节 60 分钟","10 live sessions · 60 mins each"],s:["从行业洞察到动手技巧，再到按行业进阶。","From industry insight to hands-on skills, then craft for your clients’ industries."],
-  d:[["行业洞察：AI 视频广告趋势与安全合规","基础技巧：在 Symphony 上动手练提示词、运镜、参考图和一致性","行业进阶：美妆、食品饮料、时尚、汽车与电子"],["Industry insight: video-ad trends, safety and compliance","Foundational skills: hands-on prompting, camera, references and consistency in Symphony","Industry advanced: beauty, food & beverage, fashion, automotive & electronics"]]},
+  d:[["行业洞察：AI 视频广告趋势与安全合规","基础技巧：动手练提示词、运镜、参考图和一致性","行业进阶：美妆、食品饮料、时尚、汽车与电子"],["Industry insight: video-ad trends, safety and compliance","Foundational skills: hands-on prompting, camera, references and consistency","Industry advanced: beauty, food & beverage, fashion, automotive & electronics"]]},
  {t:["Master Class","Master Class"],m:["每场 60–90 分钟","60–90 mins per session"],s:["一线 AI 广告创作者完整拆解一条真实广告。","A leading AI ad creator breaks down one real ad, end to end."],
   d:[["从 brief、提示词、素材到成片和上线","学到可直接复用的工作流"],["From brief, prompts and assets to final cut and launch","A workflow your team can reuse"]]},
  {t:["Customized Training","Customized Training"],m:["每场 60–90 分钟 · 按需定制","60–90 mins · built around your needs"],s:["围绕你们客户的真实 brief 共创。","Co-creation on your client’s real brief."],
