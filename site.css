@@ -40,7 +40,7 @@ h1{font-size:clamp(44px,6.4vw,96px);line-height:1.04;letter-spacing:-.035em;font
 h1 em{display:block;font-style:normal;font-weight:600;color:inherit}
 .sub{margin-top:26px;max-width:54ch;font-size:clamp(17px,1.5vw,20px);color:var(--ink2);text-wrap:pretty}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:56px 0 0;padding-top:26px;border-top:1px solid var(--rule)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;gap:24px;margin:56px 0 0;padding-top:26px;border-top:1px solid var(--rule)}
 .kpis dd{margin:0;font-size:clamp(32px,3.6vw,48px);font-weight:600;color:var(--blue);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .kpis dt{margin-top:8px;color:var(--ink2);font-size:14px}
 .reel{padding:52px 0 60px;display:grid;gap:12px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -212,7 +212,7 @@ aside:focus-visible{outline:0}
  nav,#lang+.btn{display:none}#lang{margin-left:auto}.brand{gap:10px}.brand img{height:17px}.brand span{padding-left:10px;font-size:13px}
  .bar-in{height:60px}html{scroll-padding-top:68px}
  .row2,.faqw{grid-template-columns:1fr}
- .kpis{grid-template-columns:1fr 1fr;row-gap:22px}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
  .tile{height:104px}
  .skills .cards,.advanced .cards{grid-template-columns:1fr 1fr}
  .sc{min-height:0;padding:16px}.sc b{font-size:16px}
@@ -338,3 +338,6 @@ dialog[open]::backdrop{opacity:1;transition-duration:200ms}
  .rv>*,#wall.rv .grid>.work{transform:none}
 }
 .no-motion .track{animation:drift 110s linear infinite!important}.no-motion .track.rev{animation-direction:reverse!important;animation-duration:130s!important} /* keep the original reel drift in the "before" view */
+
+.vote{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 16px;border-radius:999px;background:#fff0f3;color:#e11d48;font-weight:600;font-size:16px}
+.vote svg{width:17px;height:17px;fill:currentColor}

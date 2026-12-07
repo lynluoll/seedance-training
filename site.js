@@ -1,5 +1,5 @@
 /* Seedance Ads Academy. Text is [zh, en]; English is the default (?lang=zh for Chinese). */
-const NAV=[{href:"#curriculum",t:["课程","Programs"]},{href:"#rewards",t:["奖励","Rewards"]},{href:"#works",t:["学员作品","Student work"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
+const NAV=[{href:"#curriculum",t:["课程","Programs"]},{href:"#rewards",t:["奖励","Rewards"]},{href:"#works",t:["挑战赛作品","Video Challenge Works"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
 const SESSIONS={
  "s1":{t:["全球头部代理商 · 线下培训","Global Top Agency · in person"],date:"2026.11.25",n:90},
  "s2":{t:["全球头部代理商 · 决策层学习会","Global Top Agency · leadership session"],date:"2026.10.29",n:20},
@@ -30,14 +30,14 @@ const T={
  h1a:["用 Seedance AI 模型做广告。","Make ads with Seedance AI models."],h1b:["从 brief 到成片。","From brief to final cut."],
  sub:["面向代理商团队的直播实操课：行业洞察、Seedance 核心技巧、分行业进阶。学员在课上直接做片。","Live, hands-on training for agency teams: industry insight, core Seedance skills and industry deep-dives. Participants make real films in class."],
  cta1:["查看课程","Explore the programs"],cta2:["为团队安排培训","Bring it to your team"],ctaShort:["安排培训","Request training"],
- k1:["节直播课","live sessions"],k2:["分钟一节","minutes each"],k3:["人次参与","participants"],k4:["学员作品","student films"],
+ k1:["节直播课","live sessions"],k2:["分钟一节课","minutes per session"],k3:["人次参与","participants"],k4:["学员作品","student films"],
  logosLede:["已为全球头部代理商和品牌开课","Delivered for Top Agencies and Brands Globally"],
  oKick:["学完能做什么","Outcomes"],oTitle:["课程结束时，你的团队能够","By the end, your team will be able to"],
  cKick:["课程","Programs"],cTitle:["三种培训方式","Three ways to train"],
  cLede:["标准课程、Master Class 和定制培训，按团队需要组合。","Standard training, Master Classes and customized training. Mix them to fit your team."],
  sess:[n=>`第 ${n} 节`,n=>`Session ${n}`],mins:["60 分钟","60 mins"],aud:["适合","Who it’s for"],learn:["内容","What you’ll cover"],
  zKick:["奖励","Rewards"],zTitle:["学习、结业、创作，拿奖励。","Learn. Complete. Create. Get rewarded."],zLede:["完成课程拿证书；直播课学员完成问卷和 Knowledge Check 再得一份礼券。","Finish the course to earn your certificate. Live attendees who complete the survey and Knowledge Check also get a voucher."],
- wKick:["学员作品","Student work"],wTitle:["课上做出来的片子","Made in class"],
+ wKick:["挑战赛作品","Video Challenge Works"],wVote:["为你喜欢的作品投票","Vote for your favorite"],wTitle:["课上做出来的片子","Made in class"],
  wLede:["学员在 Seedance 培训和创作大赛中完成的广告短片。鼠标划过画面快速翻看，点开看完整版。","Ads made by participants in Seedance trainings and contests. Move across a frame to skim it; open it to watch in full."],
  rKick:["培训现场","In the room"],rTitle:["各地培训现场","Scenes from our sessions"],
  rstat:[s=>`已完成 ${s.sessions} 场培训，${s.people} 人次参与。`,s=>`${s.sessions} sessions delivered, ${s.people} participants so far.`],
@@ -50,7 +50,7 @@ const T={
  foot:["学员作品版权归作者所有，经授权展示。","Student films belong to their makers and are shown with permission."],
  same:["同题作品","Other takes on this brief"],none:["这个组合下还没有作品。","No films here yet. Try another filter."],
  close:["关闭","Close"],prev:["上一支","Previous"],next:["下一支","Next"],pprev:["上一张","Previous"],pnext:["下一张","Next"],
- like:["点赞","Like"],morePh:[n=>`查看全部 ${n} 张现场照片`,n=>`View all ${n} photos`],more:[n=>`查看全部 ${n} 支作品`,n=>`View all ${n} films`],less:["收起","Show less"],
+ like:["投票","Vote"],morePh:[n=>`查看全部 ${n} 张现场照片`,n=>`View all ${n} photos`],more:[n=>`查看全部 ${n} 支作品`,n=>`View all ${n} films`],less:["收起","Show less"],
  count:[n=>`${n} 支作品`,n=>n===1?"1 film":`${n} films`],title:["Seedance Ads Academy · AI 视频广告课程","Seedance Ads Academy"]};
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.search);
 let L=q.get("lang")==="zh"?0:1,type="all",group="all",cur=null,sel=1,pi=-1;
@@ -61,7 +61,7 @@ function url(){const p=new URLSearchParams();if(!L)p.set("lang","zh");if(cur)p.s
 
 /* ---------- hero ---------- */
 function hero(){
- const k=[[10,T.k1],[60,T.k2],[STAT.people,T.k3],[STAT.films,T.k4]];
+ const k=[[60,T.k2],[STAT.people,T.k3],[STAT.films,T.k4]];
  $("#kpis").replaceChildren(...k.map(([n,t])=>{const d=el("div");d.append(el("dd","",n),el("dt","",t[L]));return d}));
  if(!$("#reel").childElementCount){ // built once; two rows drifting in opposite directions
   const ws=WORKS.slice(),half=Math.ceil(ws.length/2);
