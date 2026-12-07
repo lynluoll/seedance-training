@@ -1,4 +1,5 @@
 /* Seedance Ads Academy. Text is [zh, en]; English is the default (?lang=zh for Chinese). */
+const VID="https://ads-media.byteplus-demo.com/video-ai-site/ads-site/20261020/academy/media/";
 const NAV=[{href:"#curriculum",t:["课程","Programs"]},{href:"#rewards",t:["奖励","Rewards"]},{href:"#works",t:["挑战赛作品","Video Challenge Works"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
 const SESSIONS={
  "s1":{t:["全球头部代理商 · 线下培训","Global Top Agency · in person"],date:"2026.11.25",n:90},
@@ -184,7 +185,7 @@ function open(id){const w=WORKS.find(x=>x.id===id);if(!w)return;cur=id;
  const rel=w.brief?WORKS.filter(x=>x.brief===w.brief&&x.id!==id):[];$(".same").hidden=!rel.length;
  $(".rel").replaceChildren(...rel.map(r=>{const b=el("button");b.type="button";const i=el("img");i.src=`media/${r.id}.jpg`;i.alt=r.title[L];b.append(i,el("span","",r.author));b.onclick=()=>open(r.id);return b}));
  if(!D.open)D.showModal();D.scrollTop=0;url();
- requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cur!==id)return;V.src=`media/${id}.mp4`;V.play().catch(()=>{})}))}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cur!==id)return;V.src=`${VID}${id}.mp4`;V.play().catch(()=>{})}))}
 D.addEventListener("close",()=>{V.pause();cur=null;url();setTimeout(()=>{if(!D.open){V.removeAttribute("src");V.load()}},200)}); // unload after the 150ms close transition, or it freezes it
 D.addEventListener("click",e=>{if(e.target===D)D.close()});
 $(".x").onclick=()=>D.close();
