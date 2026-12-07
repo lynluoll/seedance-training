@@ -79,7 +79,7 @@ function faq(){$("#faqs").replaceChildren(...FAQ.map((f,i)=>{const d=el("details
 
 /* ---------- curriculum ---------- */
 const TRACKS=[
- {t:["Standard Training","Standard Training"],m:["10 节直播课 · 每节 60 分钟","10 live sessions · 60 mins each"],s:["从行业洞察到动手技巧，再到按行业进阶。","From industry insight to hands-on skills, then craft for your clients’ industries."],
+ {t:["Standard Training","Standard Training"],m:["每节 60 分钟","60 mins each"],s:["从行业洞察到动手技巧，再到按行业进阶。","From industry insight to hands-on skills, then craft for your clients’ industries."],
   d:[["行业洞察：AI 视频广告趋势与安全合规","基础技巧：动手练提示词、运镜、参考图和一致性","行业进阶：美妆、食品饮料、时尚、汽车与电子"],["Industry insight: video-ad trends, safety and compliance","Foundational skills: hands-on prompting, camera, references and consistency","Industry advanced: beauty, food & beverage, fashion, automotive & electronics"]]},
  {t:["Master Class","Master Class"],m:["每场 60–90 分钟","60–90 mins per session"],s:["一线 AI 广告创作者完整拆解一条真实广告。","A leading AI ad creator breaks down one real ad, end to end."],
   d:[["从 brief、提示词、素材到成片和上线","学到可直接复用的工作流"],["From brief, prompts and assets to final cut and launch","A workflow your team can reuse"]]},
