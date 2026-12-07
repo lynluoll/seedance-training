@@ -264,3 +264,77 @@ h1 span{display:block;text-wrap:balance}
 .like.on{color:#f2385a}.like.on svg{fill:currentColor}
 .work>.like{position:absolute;top:10px;right:10px;z-index:2}
 #plike{margin-top:14px}#plike .like{height:36px;padding:0 14px;font-size:14px;box-shadow:none;border:1px solid var(--rule)}
+
+/* ---------- motion (12/06, per find-animation-opportunities #1 #2 #4) ---------- */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1)}
+/* #1 dialogs: grow + fade in, quicker fade out; backdrop fades with them */
+dialog{opacity:0;transform:scale(.96);transition:opacity 150ms var(--ease-out),transform 150ms var(--ease-out),overlay 150ms allow-discrete,display 150ms allow-discrete}
+dialog[open]{opacity:1;transform:none;transition-duration:250ms}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
+dialog::backdrop{opacity:0;transition:opacity 150ms var(--ease-out),overlay 150ms allow-discrete,display 150ms allow-discrete}
+dialog[open]::backdrop{opacity:1;transition-duration:200ms}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+/* #2 section entrances: .rv is added by JS only, so content stays visible if JS fails;
+   children re-rendered later (language switch) land in the final state with no replay */
+.rv>*{opacity:0;transform:translateY(12px)}
+.rv.in>*{opacity:1;transform:none;transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}
+.rv.in>:nth-child(2){transition-delay:60ms}.rv.in>:nth-child(3){transition-delay:120ms}.rv.in>:nth-child(4){transition-delay:180ms}.rv.in>:nth-child(n+5){transition-delay:240ms}
+/* #4 press feedback */
+.btn{transition:background .15s,border-color .15s,transform 160ms var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.tile{transition:transform 250ms var(--ease-out),box-shadow 250ms var(--ease-out)}
+.tile:active{transform:scale(.97)}
+#filters button{transition:background .15s,color .15s,transform 160ms var(--ease-out)}
+#filters button:active{transform:scale(.97)}
+.work .frame{transition:transform 160ms var(--ease-out)}
+.work .frame:active{transform:scale(.98)}
+@media (hover:none),(pointer:coarse){.btn:hover,.tile:hover{transform:none}.btn:active,.tile:active{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){
+ dialog,dialog[open]{transform:none}@starting-style{dialog[open]{transform:none}}
+ .rv>*{transform:none}.rv.in>*{transition:opacity 200ms linear;transition-delay:0s!important}
+ .btn:hover,.tile:hover,.btn:active,.tile:active,#filters button:active,.work .frame:active,.shot:hover img,.pt:hover img{transform:none}
+}
+
+/* ---------- motion pass 2 (12/06): visible first-visit choreography for a showcase page ---------- */
+/* hero: staggered rise on load; headline lines wipe up */
+@keyframes heroIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes lineIn{from{opacity:0;transform:translateY(60%);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -.25em 0)}}
+.hero .wrap>*{animation:heroIn 900ms var(--ease-out) both}
+.hero .wrap>h1{animation:none}
+.hero h1>span,.hero h1>em{animation:lineIn 1000ms var(--ease-out) both}
+.hero .wrap>.eyebrow{animation-delay:0ms}.hero h1>span{animation-delay:120ms}.hero h1>em{animation-delay:260ms}
+.hero .wrap>.sub{animation-delay:420ms}.hero .wrap>.ctas{animation-delay:540ms}.hero .wrap>.kpis{animation-delay:660ms}
+.hero>.reel{animation:heroIn 1100ms var(--ease-out) 700ms both}
+/* hero light ribbons breathe slowly */
+@keyframes ribFloat{to{translate:-60px 40px}}@keyframes peachFloat{to{translate:50px -30px;scale:1.15}}
+.rib{animation:ribFloat 9s ease-in-out infinite alternate}.rib.r2{animation-duration:7s;animation-delay:-3s}.peach{animation:peachFloat 11s ease-in-out infinite alternate}
+/* film rows slide against each other as the hero scrolls away (scroll-linked, no scroll hijack) */
+@supports (animation-timeline:view()){
+ @keyframes parX{from{translate:0 0}to{translate:-260px 0}}
+ .track{animation:drift 110s linear infinite,parX linear both;animation-timeline:auto,view();animation-range:normal,exit -20% exit 100%}
+ .track.rev{animation-direction:reverse;animation-duration:130s,auto}
+ @keyframes heroAway{to{opacity:.25;translate:0 -80px}}
+ .hero>.wrap{animation:heroAway linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
+}
+/* section entrances: bigger, slower, more stagger; now also on section headings, film wall, room, faq */
+.rv>*{opacity:0;transform:translateY(48px) scale(.98)}
+.rv.in>*{opacity:1;transform:none;transition:opacity 900ms var(--ease-out),transform 900ms var(--ease-out)}
+.rv.in>:nth-child(2){transition-delay:100ms}.rv.in>:nth-child(3){transition-delay:200ms}.rv.in>:nth-child(4){transition-delay:300ms}.rv.in>:nth-child(n+5){transition-delay:400ms}
+#wall.rv>*{opacity:1;transform:none}
+#wall.rv .grid>.work{opacity:0;transform:translateY(56px) scale(.96)}
+#wall.rv.in .grid>.work{opacity:1;transform:none;transition:opacity 900ms var(--ease-out),transform 900ms var(--ease-out)}
+#wall.rv.in .grid>.work:nth-child(4n+2){transition-delay:80ms}#wall.rv.in .grid>.work:nth-child(4n+3){transition-delay:160ms}#wall.rv.in .grid>.work:nth-child(4n+4){transition-delay:240ms}
+#wall.rv.in .grid>.work:nth-child(n+5){transition-delay:320ms}#wall.rv.in .grid>.work:nth-child(n+5):nth-child(4n+2){transition-delay:400ms}#wall.rv.in .grid>.work:nth-child(n+5):nth-child(4n+3){transition-delay:480ms}#wall.rv.in .grid>.work:nth-child(n+5):nth-child(4n+4){transition-delay:560ms}
+/* blue rule over each outcome draws left→right as it enters */
+.outs li{background:linear-gradient(var(--blue),var(--blue)) top left/0 4px no-repeat;border-top-color:var(--rule)}
+.rv.in>li{background-size:100% 4px;transition:opacity 900ms var(--ease-out),transform 900ms var(--ease-out),background-size 1100ms var(--ease-out)}
+/* compare switch: ?motion=0 */
+.no-motion *,.no-motion *::before,.no-motion *::after{animation:none!important;transition:none!important}
+.no-motion .rv>*,.no-motion #wall.rv .grid>.work{opacity:1!important;transform:none!important}
+.no-motion .outs li{background-size:100% 4px}
+@media (prefers-reduced-motion:reduce){
+ .hero .wrap>*,.hero h1>span,.hero h1>em,.hero>.reel,.rib,.peach,.hero>.wrap{animation:none!important}
+ .track{animation:none!important;translate:none}
+ .rv>*,#wall.rv .grid>.work{transform:none}
+}
+.no-motion .track{animation:drift 110s linear infinite!important}.no-motion .track.rev{animation-direction:reverse!important;animation-duration:130s!important} /* keep the original reel drift in the "before" view */

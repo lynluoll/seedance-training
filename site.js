@@ -1,13 +1,13 @@
 /* Seedance Ads Academy. Text is [zh, en]; English is the default (?lang=zh for Chinese). */
 const NAV=[{href:"#curriculum",t:["课程","Programs"]},{href:"#rewards",t:["奖励","Rewards"]},{href:"#works",t:["学员作品","Student work"]},{href:"#room",t:["培训现场","In the room"]},{href:"#faq",t:["常见问题","FAQ"]}];
-const SESSIONS={ // Workshop Plan table (Base QikvbagbeazcdesCDqcmr2iKy7c / tblq76op00tQRc2J), Actual Attendees
- "wpp-london":{t:["WPP · 伦敦线下培训","WPP · London, in person"],date:"2026.11.25",n:90},
- "hakuhodo":{t:["Hakuhodo · 东京决策层学习会","Hakuhodo · Tokyo leadership session"],date:"2026.10.29",n:20},
- "dentsu":{t:["Dentsu · 产品培训","Dentsu · product training"],date:"2026.11.12",n:13}};
+const SESSIONS={
+ "s1":{t:["全球头部代理商 · 线下培训","Global Top Agency · in person"],date:"2026.11.25",n:90},
+ "s2":{t:["全球头部代理商 · 决策层学习会","Global Top Agency · leadership session"],date:"2026.10.29",n:20},
+ "s3":{t:["全球头部代理商 · 产品培训","Global Top Agency · product training"],date:"2026.11.12",n:13}};
 const STAT={sessions:8,people:"1500+",films:"500+",asof:"2026-12-05"}; // update by hand after each session
-const LOGOS=["WPP","Havas","Dentsu","Hakuhodo","Sino"];
-const COHORTS={"meetsocial-1119":["Sino · 2026 年 11 月 19 日培训","Sino · trained 19 Nov 2026"],"havas-1113":["Havas · 2026 年 11 月 One Take 创作大赛","Havas · One Take contest, Nov 2026"]};
-const SHORT={all:["全部","All"],"meetsocial-1119":["Sino","Sino"],"havas-1113":["Havas","Havas"]};
+const LOGOS=[["全球头部代理商","Global Top Agencies"],["中国出海头部代理商","Chinese Outbound Top Agencies"]];
+const COHORTS={"c1":["中国出海头部代理商 · 2026 年 11 月 19 日培训","Chinese Outbound Top Agency · trained 19 Nov 2026"],"c2":["全球头部代理商 · 2026 年 11 月 AI 短片创作大赛","Global Top Agency · AI film contest, Nov 2026"]};
+const SHORT={all:["全部","All"],"c1":["中国出海头部代理商","Chinese Outbound Top Agency"],"c2":["全球头部代理商","Global Top Agency"]};
 const TYPES={all:["全部类型","All types"],product:["产品广告","Product ads"],game:["游戏广告","Game ads"],story:["概念与故事","Concept & story"]};
 const OUTS=[
  {n:"2",t:["知道 Seedance 在广告制作中擅长什么","Know what Seedance does well in ads production"],d:["选对模型和流程，从草稿到成片少走弯路。","Pick the right model and workflow, and get from draft to final faster."]},
@@ -69,7 +69,7 @@ function hero(){
    [...r,...r].forEach((w,j)=>{const b=el("button","tile");b.type="button";b.style.setProperty("--r",w.ratio);b.tabIndex=j<r.length?0:-1;if(j>=r.length)b.setAttribute("aria-hidden","true");
     const im=el("img");im.src=`media/${w.id}.jpg`;im.alt=j<r.length?w.title[1]:"";b.append(im);b.onclick=()=>open(w.id);t.append(b)});
    $("#reel").append(t)})}
- $("#logos").replaceChildren(...LOGOS.map(n=>el("li","",n)))}
+ $("#logos").replaceChildren(...LOGOS.map(n=>el("li","",n[L])))}
 
 /* ---------- outcomes / rewards / faq ---------- */
 function outcomes(){$("#outs").replaceChildren(...OUTS.map(o=>{const li=el("li");li.append(el("span","on",T.sess[L](o.n)),el("h3","",o.t[L]),el("p","",o.d[L]));return li}))}
@@ -179,14 +179,20 @@ const bar=$(".bar");new IntersectionObserver(([e])=>bar.classList.toggle("solid"
 /* film player */
 const D=$("#player"),V=$("#player video");
 function open(id){const w=WORKS.find(x=>x.id===id);if(!w)return;cur=id;
- V.poster=`media/${id}.jpg`;V.src=`media/${id}.mp4`;
+ V.poster=`media/${id}.jpg`;V.removeAttribute("src");V.load(); // src is set after the dialog paints so the open transition isn't frozen by video loading
  $(".kind").textContent=TYPES[w.type][L];$(".ttl").textContent=w.title[L];$(".by").textContent=`${w.author}${L?", ":"，"}${COHORTS[w.cohort][L]}`;$(".note").textContent=w.note[L];$("#plike").replaceChildren(likeBtn(id));setTimeout(loadLikes);
  const rel=w.brief?WORKS.filter(x=>x.brief===w.brief&&x.id!==id):[];$(".same").hidden=!rel.length;
  $(".rel").replaceChildren(...rel.map(r=>{const b=el("button");b.type="button";const i=el("img");i.src=`media/${r.id}.jpg`;i.alt=r.title[L];b.append(i,el("span","",r.author));b.onclick=()=>open(r.id);return b}));
- if(!D.open)D.showModal();D.scrollTop=0;V.play().catch(()=>{});url()}
-D.addEventListener("close",()=>{V.pause();V.removeAttribute("src");V.load();cur=null;url()});
+ if(!D.open)D.showModal();D.scrollTop=0;url();
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cur!==id)return;V.src=`media/${id}.mp4`;V.play().catch(()=>{})}))}
+D.addEventListener("close",()=>{V.pause();cur=null;url();setTimeout(()=>{if(!D.open){V.removeAttribute("src");V.load()}},200)}); // unload after the 150ms close transition, or it freezes it
 D.addEventListener("click",e=>{if(e.target===D)D.close()});
 $(".x").onclick=()=>D.close();
 document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const ws=list().some(w=>w.id===cur)?list():WORKS,i=ws.findIndex(w=>w.id===cur);open(ws[(i+ +b.dataset.d+ws.length)%ws.length].id)});
 $("#lang").onclick=()=>{L=1-L;render()};
 const start=q.get("w");render();if(start){document.getElementById("works").scrollIntoView();open(start)}
+
+/* section entrances (once per visit): outcomes, curriculum tracks, rewards */
+if("IntersectionObserver" in window){const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rv.unobserve(e.target)}}),{rootMargin:"0px 0px -12% 0px"});
+ if(q.get("motion")==="0")document.documentElement.classList.add("no-motion");
+ else ["#outs","#tracks","#certs",".sh","#wall","#sessions","#faqs",".logos ul"].forEach(s=>document.querySelectorAll(s).forEach(n=>{n.classList.add("rv");rv.observe(n)}))}
