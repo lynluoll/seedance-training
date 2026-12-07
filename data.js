@@ -3,7 +3,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "004",
   "author": "陈晓刚",
   "type": "product",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "岚汽，让此刻冒个泡",
    "Lanqi: let this moment fizz"
@@ -19,7 +19,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "019",
   "author": "汪闻瑄",
   "type": "story",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "潜水员戴主",
    "The diver who owns the place"
@@ -36,7 +36,7 @@ window.FRAMES=20;window.WORKS=[
   "author": "陈沈宝",
   "type": "game",
   "brief": "lumi",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "Lumi Isles",
    "Lumi Isles"
@@ -53,7 +53,7 @@ window.FRAMES=20;window.WORKS=[
   "author": "虞寒云",
   "type": "game",
   "brief": "lumi",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "萤火列岛",
    "Firefly Island"
@@ -70,7 +70,7 @@ window.FRAMES=20;window.WORKS=[
   "author": "吴诞",
   "type": "game",
   "brief": "lumi",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "萤火列岛",
    "Firefly Isles"
@@ -86,7 +86,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "017",
   "author": "刘宇航",
   "type": "product",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "Stay locked in through every move",
    "Stay locked in through every move"
@@ -102,7 +102,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "018",
   "author": "高洋",
   "type": "product",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "赛用牛来",
    "Better than cattle"
@@ -118,7 +118,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "009",
   "author": "王普显",
   "type": "story",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "蛤蟆先生去看心理医生",
    "Mr Toad sees a therapist"
@@ -134,7 +134,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "011",
   "author": "赵明",
   "type": "game",
-  "cohort": "meetsocial-1119",
+  "cohort": "c1",
   "title": [
    "NFS 赛车游戏",
    "NFS racing"
@@ -150,7 +150,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h01",
   "author": "Ahmed Hesham",
   "type": "product",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Nona",
    "Nona"
@@ -166,7 +166,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h04",
   "author": "Baher Raouf",
   "type": "product",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Inferno",
    "Inferno"
@@ -182,7 +182,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h05",
   "author": "Baher Raouf",
   "type": "product",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Penny Air",
    "Penny Air"
@@ -198,7 +198,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h07",
   "author": "Dimitrij Ryženkov",
   "type": "product",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "sunbase",
    "sunbase"
@@ -214,7 +214,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h15",
   "author": "Marie-Charlotte Belmonte",
   "type": "product",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Stilletto",
    "Stilletto"
@@ -230,7 +230,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h02",
   "author": "Ahmed Hesham",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Your Turn",
    "Your Turn"
@@ -246,7 +246,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h03",
   "author": "Ahmed Raslan",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "It’s the Most Wonderful Time (Dubai Edition)",
    "It’s the Most Wonderful Time (Dubai Edition)"
@@ -262,7 +262,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h06",
   "author": "Curtis Petraglia",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Bat Child",
    "Bat Child"
@@ -278,7 +278,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h09",
   "author": "Frederik Lauridsen",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "A Regular Thursday Night",
    "A Regular Thursday Night"
@@ -294,7 +294,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h12",
   "author": "Julieta Agero",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "无题 01",
    "Untitled 01"
@@ -311,7 +311,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h14",
   "author": "Julieta Agero",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "无题 03",
    "Untitled 03"
@@ -328,7 +328,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h13",
   "author": "Julieta Agero",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "无题 02",
    "Untitled 02"
@@ -344,7 +344,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h16",
   "author": "Mikaela Dragon",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Night School",
    "Night School"
@@ -360,7 +360,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h17",
   "author": "Priyoshi Kapur",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "By the Horns",
    "By the Horns"
@@ -376,7 +376,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h18",
   "author": "Stephen Ryan",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "无题",
    "Untitled"
@@ -392,7 +392,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h19",
   "author": "Tyronne Schaffer",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Abottaz",
    "Abottaz"
@@ -408,7 +408,7 @@ window.FRAMES=20;window.WORKS=[
   "id": "h20",
   "author": "Tyronne Schaffer",
   "type": "story",
-  "cohort": "havas-1113",
+  "cohort": "c2",
   "title": [
    "Burgers",
    "Burgers"
